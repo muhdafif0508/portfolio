@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · Destination host unreachable · Afif Roslan</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A0E0D'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' fill='%23C6F432'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/styles.css">
+<script>
+  try { var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+</head>
+<body>
+<main class="wrap notfound">
+  <p class="hop mono">hop ?? · no route</p>
+  <h1 class="display notfound-title">Destination host unreachable.</h1>
+  <pre class="notfound-trace mono" aria-label="traceroute output">$ traceroute <span id="path">this-page</span>
+ 1  afif.local          1.2 ms
+ 2  * * *
+ 3  * * *    no route to host</pre>
+  <p class="sec-intro">The page you asked for doesn't exist, or it moved. The rest of the network is up.</p>
+  <div class="cta-row">
+    <a href="/" class="btn btn-primary">Route me home <span aria-hidden="true">→</span></a>
+    <a href="/#contact" class="btn btn-ghost">Contact</a>
+  </div>
+</main>
+<script>document.getElementById('path').textContent = location.pathname.replace(/^\//, '') || 'this-page';</script>
+</body>
+</html>

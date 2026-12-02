@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afif Roslan · Network portfolio</title>
+<meta name="description" content="Muhammad Afif bin Md Roslan, final-year Networking & Computer Systems student at UMPSA. Network labs, projects, and an interactive console. Open to a network internship from Feb 2027.">
+<meta name="theme-color" content="#0A0E0D">
+<!-- social preview -->
+<!-- UPDATE these two URLs if the site is not at muhdafif0508.github.io -->
+<link rel="canonical" href="https://muhdafif0508.github.io/">
+<meta property="og:url" content="https://muhdafif0508.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Afif Roslan · Network portfolio">
+<meta property="og:description" content="Final-year Networking & Computer Systems student at UMPSA. Network labs, projects and an interactive console. Open to a network internship from Feb 2027.">
+<meta property="og:image" content="https://muhdafif0508.github.io/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Afif Roslan in front of his name, network portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="images/afif.webp" type="image/webp" fetchpriority="high">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Muhammad Afif bin Md Roslan",
+  "alternateName": "Afif Roslan",
+  "jobTitle": "Networking & Computer Systems student",
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Universiti Malaysia Pahang Al-Sultan Abdullah (UMPSA)" },
+  "knowsAbout": ["Computer networking", "Cisco IOS", "Network monitoring", "Windows Server", "Linux", "AWS", "Google Cloud", "Cybersecurity"],
+  "image": "https://muhdafif0508.github.io/images/og.jpg",
+  "url": "https://muhdafif0508.github.io/",
+  "sameAs": ["https://www.linkedin.com/in/afif-roslan-8891bb380", "https://github.com/muhdafif0508"]
+}
+</script>
+<!-- 17. visitor stats: sign up free at https://www.goatcounter.com, then uncomment and set YOURCODE.
+     CV downloads are counted automatically as the event "cv-download".
+<script data-goatcounter="https://YOURCODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A0E0D'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' fill='%23C6F432'/%3E%3C/svg%3E">
+<!-- fonts are self-hosted (latin subset): no third-party request, no flash of fallback text -->
+<link rel="preload" href="fonts/archivo-0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    // hides the intro photo until the scratch cover is drawn (no flash of the face)
+    document.documentElement.classList.add('js');
+  })();
+</script>
+</head>
+<body>
+<a href="#labs" class="skip">Skip to content</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="route-bar" id="routeBar" aria-hidden="true"><span class="route-pkt"></span><span class="route-label mono"></span></div>
+  <div class="wrap header-inner">
+    <a href="#top" class="brand"><span class="brand-dot" aria-hidden="true"></span>afif.roslan</a>
+    <nav aria-label="Main" class="nav">
+      <div class="nav-links" id="navLinks">
+        <a href="#labs">Labs</a>
+        <a href="#work">Projects</a>
+        <a href="#stack">Tools</a>
+        <a href="#console">Console</a>
+        <a href="#journey">Journey</a>
+        <a href="#contact" class="nav-mobile">Contact</a>
+        <button type="button" class="nav-mobile nav-theme" id="themeBtnMobile">Switch to light theme</button>
+      </div>
+      <button type="button" class="skip-intro mono" id="skipIntro">skip intro <span aria-hidden="true">→</span></button>
+      <a href="#contact" class="nav-cta">Contact</a>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch to light theme">Light</button>
+      <!-- music player: tracks are listed in SONGS in main.js -->
+      <div class="music" id="music">
+        <button type="button" class="music-btn" id="musicBtn" aria-expanded="false" aria-controls="musicPanel" aria-label="Music player" title="Play music">
+          <!-- note icon when idle/paused, dancing bars while playing -->
+          <svg class="music-note" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </button>
+        <div class="music-panel" id="musicPanel" role="region" aria-label="Music player" hidden>
+          <div class="mp-head mono"><span>stream · afif.fm</span><span class="mp-state" id="mpState">idle</span></div>
+          <p class="mp-title" id="mpTitle">Pick a track</p>
+          <p class="mp-artist mono" id="mpArtist">&nbsp;</p>
+          <div class="mp-seek">
+            <span class="mono" id="mpCur">0:00</span>
+            <input type="range" id="mpSeek" min="0" max="1000" value="0" step="1" aria-label="Seek">
+            <span class="mono" id="mpDur">0:00</span>
+          </div>
+          <div class="mp-ctrl">
+            <button type="button" id="mpPrev" aria-label="Previous track"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+            <button type="button" id="mpPlay" class="mp-play" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15L20 12z"/></svg><svg class="i-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button>
+            <button type="button" id="mpNext" aria-label="Next track"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+          </div>
+          <ol class="mp-list" id="mpList"></ol>
+        </div>
+      </div>
+      <button type="button" class="menu-btn mono" id="menuBtn" aria-expanded="false" aria-controls="navLinks"><span class="menu-ico" aria-hidden="true"></span>Menu</button>
+    </nav>
+  </div>
+</header>
+
+<nav class="hop-rail" aria-label="Section progress" id="hopRail">
+  <ol>
+    <li><a href="#intro" data-hop="intro"><span class="hr-n">00</span><span class="hr-l">intro</span></a></li>
+    <li><a href="#labs" data-hop="labs"><span class="hr-n">01</span><span class="hr-l">labs</span></a></li>
+    <li><a href="#work" data-hop="work"><span class="hr-n">02</span><span class="hr-l">projects</span></a></li>
+    <li><a href="#stack" data-hop="stack"><span class="hr-n">03</span><span class="hr-l">tools</span></a></li>
+    <li><a href="#console" data-hop="console"><span class="hr-n">04</span><span class="hr-l">console</span></a></li>
+    <li><a href="#certs" data-hop="certs"><span class="hr-n">05</span><span class="hr-l">certs</span></a></li>
+    <li><a href="#journey" data-hop="journey"><span class="hr-n">06</span><span class="hr-l">journey</span></a></li>
+    <li><a href="#contact" data-hop="contact"><span class="hr-n">07</span><span class="hr-l">contact</span></a></li>
+  </ol>
+</nav>
+
+<main>
+<!-- INTRO: photo over name -->
+<section class="intro locked" id="intro" aria-label="Introduction" data-section>
+  <p class="intro-name display" aria-hidden="true"><span>AFIF</span><span>ROSLAN</span></p>
+  <figure class="intro-photo" id="introPhoto">
+    <!-- transparent cutout: afif.webp (44 KB), afif.png fallback. If both fail, initials show. -->
+    <picture>
+      <source srcset="images/afif.webp" type="image/webp">
+      <img src="images/afif.png" alt="Portrait of Muhammad Afif bin Md Roslan" width="962" height="1280" fetchpriority="high" decoding="async"
+         onerror="this.closest('figure').classList.add('noimg')">
+    </picture>
+    <span class="intro-initials" aria-hidden="true">AR</span>
+    <button type="button" class="intro-tag mono" id="introTag" aria-label="Reveal photo: decrypt afif.local"><span id="introTagTxt" aria-live="polite">afif.local · encrypted</span></button>
+  </figure>
+  <div class="intro-meta wrap mono">
+    <p><strong>Muhammad Afif bin Md Roslan</strong>Networking &amp; Computer Systems · UMPSA</p>
+    <a href="#top" class="intro-scroll">scroll <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<!-- HERO -->
+<section id="top" class="hero wrap">
+  <div class="hero-copy">
+    <p class="kicker mono"><span class="ttl">TTL 64</span> JPA PIDN scholar · graduating 2027</p>
+    <h1 class="display hero-title">I keep <span class="hl">packets</span> going where they should.</h1>
+    <p class="lede">I'm Afif, a final-year Networking &amp; Computer Systems student at UMPSA. I set up and monitor networks, run Windows and Linux services, and I'm learning cloud on AWS and Google Cloud.</p>
+    <p class="avail"><span class="avail-dot" aria-hidden="true"></span><span>Open to a network internship from <strong>Feb 2027</strong>, Selangor or Penang.</span></p>
+    <div class="cta-row">
+      <a href="#labs" class="btn btn-primary">See my network labs <span aria-hidden="true">→</span></a>
+      <a href="files/Afif-Roslan-CV.pdf" class="btn btn-ghost" download>Download CV <span class="mono btn-meta">PDF</span></a>
+      <a href="#contact" class="btn btn-link" data-mail>Email me</a>
+    </div>
+  </div>
+
+  <div class="topo-card">
+    <div class="topo-head mono"><span>topology: this site</span><span class="topo-hint">click a node or type cd /projects</span></div>
+    <div class="topo" id="topo">
+      <svg class="topo-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" id="topoLinks"></svg>
+      <div class="topo-packets" id="topoPackets" aria-hidden="true"></div>
+      <div class="core mono" aria-hidden="true"><span>afif</span><small>core</small></div>
+    </div>
+    <div class="ping-out mono" aria-live="polite" id="pingOut"></div>
+    <form class="topo-cli mono" id="topoCli" autocomplete="off">
+      <label for="topoCmd" class="topo-prompt">afif@core:~$</label>
+      <input id="topoCmd" type="text" spellcheck="false" autocapitalize="off" enterkeyhint="go" placeholder="cd /projects" aria-describedby="topoCliHelp">
+      <span id="topoCliHelp" class="sr-only">Type cd followed by labs, projects, tools, console, journey or contact, then press Enter to jump there. Tab completes, arrow up recalls.</span>
+    </form>
+  </div>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section aria-label="Highlights" class="wrap highlights">
+  <div class="hl-item">
+    <span class="hl-key mono">competition</span>
+    <strong>Huawei ICT Competition</strong>
+    <span>National stage finalist, Network Track</span>
+  </div>
+  <div class="hl-item">
+    <span class="hl-key mono">certified</span>
+    <strong>Cisco Ethical Hacker</strong>
+    <span>Plus CyberOps Associate</span>
+  </div>
+  <div class="hl-item">
+    <span class="hl-key mono">award</span>
+    <strong>Huawei Sales Elite Challenge Malaysia 2026</strong>
+    <span>1st runner-up B2B, 2nd runner-up B2C</span>
+  </div>
+</section>
+
+<!-- NOW: edit this block whenever things change -->
+<section class="wrap now" aria-labelledby="nowTitle">
+  <div class="now-head mono">
+    <h2 id="nowTitle" class="now-title">$ cat now.txt</h2>
+    <span>updated <time datetime="2026-12-02">2 Dec 2026</time></span>
+  </div>
+  <dl class="now-list">
+    <div><dt class="mono">building <span class="wip">in progress</span></dt><dd>My FYP: a hand-gesture model with MediaPipe and TensorFlow, sending events over MQTT to Firebase.</dd></div>
+    <div><dt class="mono">learning <span class="wip">in progress</span></dt><dd>AWS core services, following on from Cloud Practitioner Essentials.</dd></div>
+    <div><dt class="mono">looking for</dt><dd>A network internship from Feb 2027, Selangor or Penang.</dd></div>
+  </dl>
+</section>
+
+<!-- LABS -->
+<section id="labs" class="section wrap" data-section>
+  <div class="sec-head">
+    <div>
+      <p class="hop mono">hop 01 <span aria-hidden="true">→</span> labs</p>
+      <h2 class="display">Network labs</h2>
+    </div>
+    <p class="sec-intro">Things I configured myself. Switch the OSI layer to light up what I did at that layer in each topology.</p>
+  </div>
+  <div class="labs" id="labsList"></div>
+</section>
+
+<!-- PROJECTS -->
+<section id="work" class="section wrap" data-section>
+  <div class="sec-head">
+    <div>
+      <p class="hop mono">hop 02 <span aria-hidden="true">→</span> projects</p>
+      <h2 class="display">Projects</h2>
+    </div>
+    <p class="sec-intro">My final year project, networking and coursework builds, personal tools, and competitions. Amber marks work still in progress.</p>
+  </div>
+  <div class="projects" id="projectsList"></div>
+</section>
+
+<!-- QUOTE: put a real quote in, fill the name/role, then delete the word hidden below -->
+<figure class="wrap quote" hidden>
+  <blockquote class="quote-text display">“QUOTE GOES HERE”</blockquote>
+  <figcaption class="quote-by mono"><strong>NAME</strong> · ROLE, ORGANISATION</figcaption>
+</figure>
+
+<!-- TOOLS -->
+<section id="stack" class="section wrap" data-section>
+  <div class="sec-head">
+    <div>
+      <p class="hop mono">hop 03 <span aria-hidden="true">→</span> tools</p>
+      <h2 class="display">Tools I've used</h2>
+    </div>
+    <div role="group" aria-label="Filter tools" class="chips" id="toolChips"></div>
+  </div>
+  <ul class="tools" id="toolsList"></ul>
+</section>
+
+<!-- CONSOLE -->
+<section id="console" class="section wrap" data-section>
+  <div class="sec-head">
+    <div>
+      <p class="hop mono">hop 04 <span aria-hidden="true">→</span> console</p>
+      <h2 class="display">Try it yourself</h2>
+    </div>
+    <p class="sec-intro">A working console that answers questions about me, and the subnet calculator I wish I had in first year. Both run in your browser.</p>
+  </div>
+
+  <div class="console-grid">
+    <div class="term">
+      <div class="term-head mono"><span>afif@portfolio:~</span><span>↑ history · tab completes</span></div>
+      <div class="term-body mono" id="termBody" aria-live="polite"></div>
+      <form class="term-input mono" id="termForm" autocomplete="off">
+        <label for="cli" class="prompt">$</label>
+        <input id="cli" spellcheck="false" placeholder="try: whoami" aria-label="Console command, press Enter to run">
+      </form>
+      <div class="term-quick" id="termQuick"></div>
+    </div>
+
+    <div class="subnet">
+      <label for="subnet" class="subnet-label">Subnet calculator</label>
+      <input id="subnet" class="mono" value="192.168.10.0/26" spellcheck="false" autocomplete="off" aria-describedby="subnetOut">
+      <div class="presets" id="subPresets"></div>
+      <div class="bits" id="subBits" aria-hidden="true"></div>
+      <div id="subnetOut" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section id="certs" class="section wrap" data-section>
+  <div class="sec-head">
+    <div>
+      <p class="hop mono">hop 05 <span aria-hidden="true">→</span> certs</p>
+      <h2 class="display">Certifications</h2>
+    </div>
+    <p class="sec-intro">Networking Academy badges and cloud courses, newest first.</p>
+  </div>
+  <!-- paste each Credly / credential URL into href="" and its "verify" link appears -->
+  <ul class="cert-list">
+    <li><span>AWS Cloud Practitioner Essentials <em>(course)</em></span><span class="cert-meta"><a class="cert-verify mono" href="" target="_blank" rel="noopener">verify ↗</a><time class="mono">Nov 2026</time></span></li>
+    <li><span>Cisco CyberOps Associate</span><span class="cert-meta"><a class="cert-verify mono" href="" target="_blank" rel="noopener">verify ↗</a><time class="mono">Oct 2026</time></span></li>
+    <li><span>Google Cloud Engineering badge</span><span class="cert-meta"><a class="cert-verify mono" href="" target="_blank" rel="noopener">verify ↗</a><time class="mono">Oct 2026</time></span></li>
+    <li><span>Cisco Ethical Hacker</span><span class="cert-meta"><a class="cert-verify mono" href="" target="_blank" rel="noopener">verify ↗</a><time class="mono">Jul 2026</time></span></li>
+  </ul>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey" class="section wrap" data-section>
+  <div class="sec-head">
+    <div>
+      <p class="hop mono">hop 06 <span aria-hidden="true">→</span> journey</p>
+      <h2 class="display">traceroute to internship</h2>
+    </div>
+    <div class="sec-side">
+      <p class="sec-intro">Every hop so far, from matriculation to Feb 2027.</p>
+      <button type="button" class="btn btn-ghost mono" id="traceBtn">Run traceroute again</button>
+    </div>
+  </div>
+  <p class="trace-cmd mono" aria-hidden="true">$ traceroute -m 8 internship.feb2027</p>
+  <ol class="trace" id="traceList"></ol>
+</section>
+</main>
+
+<!-- CONTACT -->
+<section id="contact" class="contact" data-section>
+  <div class="wrap contact-inner">
+    <p class="hop mono">hop 07 · destination reached</p>
+    <h2 class="display contact-title">Hiring a network intern for Feb&nbsp;2027?</h2>
+    <p class="contact-sub">Selangor first, Penang works too. My CV is one click away.</p>
+    <a class="contact-mail display" href="#contact" data-mail><span class="mail-text">muhammadafif.roslan [at] gmail [dot] com</span> <span class="arrow" aria-hidden="true">↗</span></a>
+    <div class="contact-links">
+      <a href="files/Afif-Roslan-CV.pdf" class="btn btn-dark" download>Download CV (PDF)</a>
+      <a href="https://www.linkedin.com/in/afif-roslan-8891bb380" class="btn btn-dark-ghost">LinkedIn</a>
+      <a href="https://github.com/muhdafif0508" class="btn btn-dark-ghost">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap footer mono">
+  <span>© 2026 Muhammad Afif bin Md Roslan</span>
+  <span class="net-status" id="netStatus" aria-label="Site status"><i aria-hidden="true"></i>hop count: 7 · 0% packet loss</span>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
