@@ -91,7 +91,6 @@
     { c: 'Systems', name: 'Windows Server 2022', brand: 'windows', icon: 'server', note: 'AD DS, DNS, DHCP, IIS, DFS' },
     { c: 'Systems', name: 'Hyper-V', brand: 'windows', icon: 'layers', note: 'Lab virtual machines' },
     { c: 'Systems', name: 'VMware / VirtualBox', brand: 'vmware', icon: 'layers', note: 'Lab and CTF virtual machines' },
-    { c: 'Systems', name: 'Linux', brand: 'linux', icon: 'terminal', note: 'Server setup for Squid and OpenVPN' },
     { c: 'Systems', name: 'RRAS + L2TP/IPSec', brand: 'windows', icon: 'lock', note: 'Routing and remote access VPN' },
     { c: 'Systems', name: 'Squid', icon: 'filter', note: 'Web proxy and filtering' },
     { c: 'Systems', name: 'OpenVPN', brand: 'openvpn', icon: 'lock', note: 'VPN for remote clients' },
@@ -124,6 +123,7 @@
       tag: ['PRTG', 'SNMP', 'Cisco IOS', 'Python'],
       title: 'Network monitoring with FCAPS',
       id: 'lab-prtg',
+      tldr: 'PRTG and SNMP monitoring of Cisco gear, Python config backups over SSH, ACLs',
       body: 'Monitored a Cisco router and switch setup in PRTG using SNMP and custom Python sensors. Paramiko scripts back up device configs over SSH, and ACLs control the traffic. The report is organised around the FCAPS model.',
       layers: [
         { name: 'L3', d: 'CONTROL_ACCESS and WEBOUT ACLs on the Cisco router.' },
@@ -152,6 +152,7 @@
       tag: ['Windows Server 2022', 'Hyper-V', 'RRAS'],
       title: 'Domain services from scratch',
       id: 'lab-winserver',
+      tldr: 'Windows Server 2022 domain in Hyper-V: AD DS, DNS, DHCP, IIS, DFS, RRAS VPN',
       body: 'Built a full Windows Server 2022 domain in Hyper-V: AD DS, DNS, DHCP, IIS web hosting, DFS file shares, and remote access through RRAS with an L2TP/IPSec VPN. The domain and IP scheme are based on my matric number.',
       layers: [
         { name: 'L3', d: 'DHCP scopes, routing and L2TP/IPSec VPN through RRAS.' },
@@ -179,20 +180,21 @@
     },
     {
       course: 'BCN3043',
-      tag: ['Linux', 'Squid', 'OpenVPN'],
+      tag: ['Windows Server 2022', 'Squid', 'OpenVPN'],
       title: 'Proxy and VPN server',
       id: 'lab-squid-vpn',
-      body: 'A Linux server with a Squid proxy to filter web access, plus an OpenVPN server so remote clients reach the internal network securely. Group assignment; I did the technical setup.',
+      tldr: 'Squid proxy and OpenVPN server on two Windows Server 2022 VMs',
+      body: 'Two Windows Server 2022 VMs in Hyper-V: one runs a Squid proxy that only lets the internal 192.168.1.0/24 network browse, the other an OpenVPN server so remote clients reach the internal network securely. Group assignment; I did the technical setup.',
       layers: [
-        { name: 'L3', d: 'OpenVPN tunnel so remote clients reach the internal network.' },
-        { name: 'L7', d: 'Squid HTTP proxy with filtered web access.' }
+        { name: 'L3', d: 'OpenVPN tunnel to VM2 so remote clients reach the internal network.' },
+        { name: 'L7', d: 'Squid HTTP proxy on VM1 with filtered web access.' }
       ],
       diagram: {
         nodes: [
-          { id: 'cli', x: 50, y: 98, icon: 'pc', label: 'Remote', layer: 'L3', host: 'REMOTE', dev: 'Remote client', role: 'reaches the internal network through the OpenVPN tunnel' },
-          { id: 'srv', x: 190, y: 98, icon: 'terminal', label: 'Linux srv', layer: 'both', host: 'SRV', dev: 'Linux server', role: 'Squid proxy and OpenVPN server' },
-          { id: 'sq', x: 330, y: 38, icon: 'filter', label: 'Squid', layer: 'L7', host: 'SQUID', dev: 'Squid proxy', role: 'filtered web access, HTTP on :3128' },
-          { id: 'web', x: 330, y: 158, icon: 'topology', label: 'Internal LAN', layer: 'L3', host: 'LAN', dev: 'Internal LAN' }
+          { id: 'cli', x: 50, y: 98, icon: 'pc', label: 'Remote', layer: 'L3', host: 'REMOTE', dev: 'Remote client', role: 'connects over OpenVPN, then browses through Squid at 192.168.1.2:3128' },
+          { id: 'srv', x: 190, y: 98, icon: 'server', label: 'VM2 OpenVPN', layer: 'both', host: 'VM2', dev: 'Windows Server 2022 VM (192.168.1.3)', role: 'OpenVPN server on UDP 1194, clients get 10.8.0.0/24' },
+          { id: 'sq', x: 330, y: 38, icon: 'filter', label: 'VM1 Squid', layer: 'L7', host: 'VM1', dev: 'Windows Server 2022 VM (192.168.1.2)', role: 'Squid proxy on :3128, only 192.168.1.0/24 allowed' },
+          { id: 'web', x: 330, y: 158, icon: 'topology', label: 'Internal LAN', layer: 'L3', host: 'LAN', dev: 'Internal LAN (192.168.1.0/24)' }
         ],
         links: [
           { a: 'cli', b: 'srv', layer: 'L3', dash: true, label: 'OpenVPN' },
@@ -206,10 +208,19 @@
   /* Real command output / config text for a lab device, shown under its inspect
      panel. Only text copied from my own lab reports goes here (never retyped
      from screenshots), with keys, passwords and certificates removed.
-     Each listed node needs a file at labs/<lab-id>/<node-id>.txt, e.g.
-       'lab-squid-vpn': ['sq', 'srv'],
+     Each listed node needs a file at labs/<lab-id>/<node-id>.txt.
+     name: the label over the text. src: the small line saying where it came from.
      Nodes that aren't listed just show the inspect info. */
-  const LAB_OUTPUT = {};
+  const LAB_OUTPUT = {
+    'lab-squid-vpn': {
+      sq: { name: 'squid.conf', src: 'from my BCN3043 project report (NSA project, p.24)' },
+      srv: { name: 'server.ovpn', src: 'from my BCN3043 project report (NSA project, p.28-29). ca, cert, key and dh lines removed' },
+    },
+    'lab-prtg': {
+      r1: { name: 'R1# config as entered', src: 'from my BCN3023 group project report (Group 2A, p.33)' },
+      sw: { name: 'SW1# config as entered', src: 'from my BCN3023 group project report (Group 2A, p.34-35)' },
+    },
+  };
 
   /* group: the subheading a project sits under (in this order). status: shows an amber pill.
      id: the photo folder name. Put pictures in photos/<id>/ and run tools/build-gallery.py (see README). */
@@ -1237,7 +1248,7 @@
       `<dl class="insp-info"></dl>` +
       `<div class="insp-acts"></div>` +
       `<div class="insp-out" hidden><div class="insp-out-head"><span class="insp-file"></span>` +
-      `<button type="button" class="insp-copy">copy</button></div><pre class="insp-text"></pre></div>` +
+      `<button type="button" class="insp-copy">copy</button></div><pre class="insp-text"></pre><p class="insp-src"></p></div>` +
       `</div>`;
     const head = `lab-0${i + 1}.topology`;
     if (!n) {
@@ -1334,6 +1345,7 @@
     const cmd = box.querySelector('.insp-cmd'), info = box.querySelector('.insp-info');
     const acts = box.querySelector('.insp-acts'), out = box.querySelector('.insp-out');
     const file = box.querySelector('.insp-file'), text = box.querySelector('.insp-text'), copyBtn = box.querySelector('.insp-copy');
+    const src = box.querySelector('.insp-src');
     const btns = [...diagram.querySelectorAll('.ld-node')];
     const byId = Object.fromEntries(lab.diagram.nodes.map((nd) => [nd.id, nd]));
     const svgNode = (id) => diagram.querySelector(`.dg-node[data-id="${id}"]`);
@@ -1370,13 +1382,15 @@
       box.hidden = false;
       void box.offsetWidth; box.classList.add('on');
       blinkPkt();
-      if ((LAB_OUTPUT[lab.id] || []).includes(id)) loadOutput(id);
+      const o = (LAB_OUTPUT[lab.id] || {})[id];
+      if (o) loadOutput(id, o);
     }
-    function loadOutput(id) {
+    function loadOutput(id, o) {
       const path = `labs/${lab.id}/${id}.txt`;
       fetch(path).then((r) => (r.ok ? r.text() : Promise.reject(r.status))).then((t) => {
         if (cur !== id) return;
-        file.textContent = path.split('/').pop();
+        file.textContent = o.name || path.split('/').pop();
+        src.textContent = o.src || '';
         out.hidden = false;
         if (reduced) { text.textContent = t; return; }
         // typed in quickly: about 0.6s whatever the length
@@ -1414,12 +1428,12 @@
     const head = `<span class="proj-ctx">${esc(p.context)}${p.status ? ` <span class="wip">${esc(p.status)}</span>` : ''}</span><h3>${esc(p.title)}</h3>`;
     const body = `<p>${esc(p.body)}</p><div class="stack">${esc(p.stack)}</div>`;
     if (!n) {
-      return `<article class="proj${p.feature ? ' feature' : ''}"><div class="proj-n">/${num}</div><div>${head}</div><div>${body}</div></article>`;
+      return `<article class="proj${p.feature ? ' feature' : ''}" id="p-${esc(p.id)}"><div class="proj-n">/${num}</div><div>${head}</div><div>${body}</div></article>`;
     }
     const id = esc(p.id), t = esc(p.title);
     const altOf = (it, k) => it.cap || `${p.title}, photo ${k + 1} of ${n}`;
     const more = n - SHOTS_SHOWN;
-    return `<article class="proj cs${p.feature ? ' feature' : ''}" data-gal="${id}">` +
+    return `<article class="proj cs${p.feature ? ' feature' : ''}" id="p-${id}" data-gal="${id}">` +
       `<div class="proj-n">/${num}</div>` +
       `<div class="cs-head">${head}</div>` +
       `<div class="cs-body">${body}</div>` +
@@ -1485,7 +1499,7 @@
 
   const labsList = $('#labsList');
   LABS.forEach((lab, i) => {
-    const art = el('article', { class: 'lab' });
+    const art = el('article', { class: 'lab', id: lab.id });
     art.innerHTML =
       labPanel(lab, i) +
       `<div class="lab-body">` +
@@ -1638,7 +1652,7 @@
   const cmdHist = [];
   let hIdx = 0;
   const COMMANDS = ['help', 'whoami', 'labs', 'projects', 'awards', 'tools', 'certs', 'journey', 'traceroute', 'ping', 'subnet', 'contact', 'theme', 'clear', 'sudo hire afif', 'resume', 'nmap afif.local', 'traceroute career', 'ssh recruiter@afif.local',
-    'show running-config afif', 'show ip interface brief', 'show version', 'fix my network'];
+    'show running-config afif', 'show ip interface brief', 'show version', 'fix my network', 'noc', 'tldr'];
   const CV_URL = 'files/Afif-Roslan-CV.pdf';
   const cliPrompt = $('#cliPrompt');
   let mode = null;   // a console mode (the fix-my-network sim) takes over input while it runs
@@ -1760,7 +1774,8 @@
       'whoami, labs, projects, awards, tools [network|cloud|systems|security|fyp|dev & data], certs, journey',
       'ping <labs|projects|tools|console|journey|contact>, subnet <ip/cidr>, contact, theme, clear',
       'resume, nmap afif.local, traceroute career, ssh recruiter@afif.local',
-      'show running-config afif, show ip interface brief, show version, fix my network'];
+      'show running-config afif, show ip interface brief, show version, fix my network',
+      'noc (dashboard of everything), tldr (one-page summary)'];
     // IOS-style abbreviations: sh run afif, sh ip int br, sh ver
     const ios = low.replace(/^sh(o|ow)?\b/, 'show').replace(/\bint(e|er|erface)?\b/, 'interface').replace(/\bbr(i|ie|ief)?\b/, 'brief')
       .replace(/\brun(ning(-config)?)?\b/, 'running-config').replace(/\bver(s|si|sio|sion)?\b/, 'version').replace(/\s+/g, ' ');
@@ -1772,6 +1787,8 @@
     if (ios === 'show ip interface brief') return showIpIntBrief();
     if (ios === 'show version') return showVersion();
     if (low === 'fix' || low === 'fix my network' || low === 'challenge') { startFix(); return []; }
+    if (low === 'noc' || low === 'noc view') { setView('noc'); return [{ dim: 'Opening the NOC wall. Esc or "exit" brings you back.' }]; }
+    if (low === 'tldr' || low === 'tl;dr' || low === 'recruiter') { setView('recruiter'); return [{ dim: 'One-page summary on. Press the tl;dr button again for the full site.' }]; }
     if ((low === 'resume' || low === 'cv' || low.endsWith('resume.pdf')) && !track('cv-download')) { /* counted, falls through */ }
     if (low === 'resume' || low === 'cv' || low === 'get resume.pdf' || low === 'wget resume.pdf' || low === 'curl -o resume.pdf') {
       const a = el('a', { href: CV_URL, download: '' });
@@ -1784,7 +1801,7 @@
         'Starting Nmap ( https://nmap.org ) against afif.local',
         'Host is up (0.0012s latency).',
         'PORT      STATE  SERVICE     WHAT I RAN ON IT',
-        '22/tcp    open   ssh         Linux servers, Paramiko backup scripts',
+        '22/tcp    open   ssh         Paramiko config backups over SSH',
         '53/udp    open   domain      Windows Server 2022 DNS',
         '67/udp    open   dhcp        Windows Server DHCP scopes',
         '80/tcp    open   http        IIS',
@@ -1971,8 +1988,8 @@
   }
 
   /* ------------------------------------------------------------ certifications */
-  $('#certList').innerHTML = CERTS.map((ct) =>
-    '<li>' +
+  $('#certList').innerHTML = CERTS.map((ct, i) =>
+    `<li id="cert-${i}">` +
     (ct.badge ? `<img class="cert-badge" src="${esc(ct.badge)}" alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.remove()">` : '') +
     `<span class="cert-name">${esc(ct.name)}${ct.note ? ` <em>(${esc(ct.note)})</em>` : ''}</span>` +
     '<span class="cert-meta">' +
@@ -2063,5 +2080,150 @@
     if (lbFrom) lbFrom.focus();
     lbFrom = null;
   });
+
+  /* ------------------------------------------------------------ views: tl;dr and NOC wall
+     Two other ways to read the same data. tl;dr is one screen for a recruiter
+     (also what gets printed); the NOC wall shows everything as monitoring
+     sensors and lives in js/noc.js, loaded only when opened.
+     ?mode=recruiter or ?mode=noc opens one directly; tl;dr is remembered. */
+  const tldrBtn = $('#tldrBtn'), nocBtn = $('#nocBtn');
+  const VIEW_KEY = 'view';
+  // top results, from the highlights and AWARDS (the Huawei ICT national stage is a result, not an award)
+  const RESULTS = [
+    'Huawei ICT Competition 2026–2027: national stage, Network Track',
+    'Huawei Sales Elite Challenge Malaysia 2026: 1st runner-up B2B, 2nd runner-up B2C',
+    `${AWARDS[2].title}: ${AWARDS[2].result}`
+  ];
+  let view = null, viewFrom = 0, rcEl = null, nocEl = null, nocLoading = null;
+
+  function buildRecruiter() {
+    if (rcEl) return rcEl;
+    const certs = CERTS.map((c) => esc(c.name) + (c.note ? ` <em>(${esc(c.note)})</em>` : '')).join(' · ');
+    rcEl = el('section', { id: 'tldr', class: 'rc wrap', 'aria-labelledby': 'rcName', hidden: '' },
+      `<div class="rc-top mono"><span>$ cat afif.tldr</span>` +
+      `<button type="button" class="rc-exit" data-view-exit>full site <span aria-hidden="true">&rarr;</span></button></div>` +
+      `<h1 class="rc-name display" id="rcName" tabindex="-1">${esc(PROFILE.name)}</h1>` +
+      `<p class="rc-role">Network internship from <strong>${esc(PROFILE.start)}</strong> · ${esc(PROFILE.where)}</p>` +
+      `<p class="rc-edu mono">${esc(UNI.title)} · CGPA ${esc(PROFILE.cgpa)} · ${esc(UNI.body.replace(/\.$/, ''))}</p>` +
+      `<div class="rc-grid">` +
+      `<div><h2 class="rc-h mono">labs</h2><ol class="rc-labs">` +
+      LABS.map((l, i) => `<li><span class="rc-n mono">0${i + 1}</span><div><a href="#${esc(l.id)}" data-view-go="${esc(l.id)}">${esc(l.title)}</a>` +
+        `<span>${esc(l.tldr || l.tag.join(', '))}</span></div></li>`).join('') +
+      `</ol></div>` +
+      `<div><h2 class="rc-h mono">results</h2><ul class="rc-res">${RESULTS.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` +
+      `<h2 class="rc-h mono">certs</h2><p class="rc-certs">${certs}</p></div>` +
+      `</div>` +
+      `<div class="rc-acts">` +
+      `<a href="${CV_URL}" class="btn btn-primary" download>Download CV <span class="mono btn-meta">PDF</span></a>` +
+      `<a class="rc-mail mono" href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>` +
+      `<button type="button" class="rc-copy mono">copy</button>` +
+      `<span class="rc-links mono"><a href="https://www.${esc(PROFILE.linkedin)}">LinkedIn</a> · <a href="https://${esc(PROFILE.github)}">GitHub</a></span>` +
+      `</div>`);
+    const copy = rcEl.querySelector('.rc-copy');
+    if (!navigator.clipboard) copy.remove();
+    else copy.addEventListener('click', () => navigator.clipboard.writeText(EMAIL).then(() => {
+      track('email-copy');
+      copy.textContent = 'copied'; setTimeout(() => { copy.textContent = 'copy'; }, 1500);
+    }).catch(() => {}));
+    $('main').before(rcEl);
+    return rcEl;
+  }
+
+  function nocData() {
+    return {
+      labs: LABS.map((l) => ({ id: l.id, name: l.title, course: l.course, tags: l.tag })),
+      projects: PROJECTS.map((p) => ({ id: 'p-' + p.id, name: p.title, group: p.group, context: p.context, status: p.status || '' })),
+      certs: CERTS.map((c, i) => ({ id: 'cert-' + i, name: c.name, note: c.note || '', date: c.date }))
+    };
+  }
+  function openNoc() {
+    if (nocEl) return Promise.resolve(nocEl);
+    nocLoading = nocLoading || loadScript('js/noc.js');
+    return nocLoading.then(() => {
+      nocEl = el('section', { id: 'noc', class: 'noc mono', 'data-theme': 'dark', 'aria-label': 'NOC view', hidden: '' });
+      window.NocWall.render(nocEl, nocData(), { reduced, exit: () => setView(null), go: goItem });
+      $('main').before(nocEl);
+      return nocEl;
+    });
+  }
+
+  function syncUrl() {
+    try {
+      const u = new URL(location.href);
+      if (view) u.searchParams.set('mode', view); else u.searchParams.delete('mode');
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+  function setView(v, opts = {}) {
+    if (v === view) return;
+    if (v === 'noc' && !nocEl) {
+      openNoc().then(() => setView('noc', opts)).catch(() => print('Could not load the NOC view. Serve the folder over http (see README).', 'err'));
+      return;
+    }
+    if (!view) viewFrom = scrollY;
+    view = v;
+    root.classList.toggle('view-recruiter', v === 'recruiter');
+    root.classList.toggle('view-noc', v === 'noc');
+    if (v === 'recruiter') buildRecruiter();
+    if (rcEl) rcEl.hidden = v !== 'recruiter';
+    if (nocEl) nocEl.hidden = v !== 'noc';
+    tldrBtn.setAttribute('aria-pressed', String(v === 'recruiter'));
+    nocBtn.setAttribute('aria-pressed', String(v === 'noc'));
+    setMenu(false);
+    try { if (v === 'recruiter') localStorage.setItem(VIEW_KEY, v); else if (!v || opts.user) localStorage.removeItem(VIEW_KEY); } catch (e) {}
+    if (!opts.quiet) syncUrl();
+    if (v) {
+      if (!opts.boot) track(v === 'noc' ? 'noc-on' : 'recruiter-on');
+      root.style.scrollBehavior = 'auto'; scrollTo(0, 0); root.style.scrollBehavior = '';
+      const f = v === 'noc' ? nocEl.querySelector('.noc-title') : $('#rcName');
+      if (!opts.boot) f.focus({ preventScroll: true });
+    } else if (!opts.keepScroll) {
+      root.style.scrollBehavior = 'auto'; scrollTo(0, viewFrom); root.style.scrollBehavior = '';
+    }
+    window.dispatchEvent(new Event('scroll'));   // header pill, progress line and rail catch up
+  }
+  // leave the view and land on one item of the normal page, with a short highlight
+  function goItem(id) {
+    const t = document.getElementById(id);
+    setView(null, { keepScroll: true });
+    if (!t) return;
+    requestAnimationFrame(() => {
+      // offsetTop ignores the entrance transform the card may be in the middle of
+      let y = 0; for (let n = t; n; n = n.offsetParent) y += n.offsetTop;
+      root.style.scrollBehavior = 'auto'; scrollTo(0, Math.max(0, y - 88)); root.style.scrollBehavior = '';
+      if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
+      t.focus({ preventScroll: true });
+      t.classList.remove('hit'); void t.offsetWidth; t.classList.add('hit');
+      setTimeout(() => t.classList.remove('hit'), 1600);
+    });
+  }
+
+  tldrBtn.addEventListener('click', () => setView(view === 'recruiter' ? null : 'recruiter', { user: true }));
+  nocBtn.addEventListener('click', () => setView(view === 'noc' ? null : 'noc', { user: true }));
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-view-exit]')) { setView(null); return; }
+    const a = e.target.closest('[data-view-go]');
+    if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); e.stopPropagation(); goItem(a.dataset.viewGo); }
+  }, true);
+  // header links work from either view: drop the view, then route as usual
+  document.querySelector('.site-header').addEventListener('click', (e) => {
+    if (view && e.target.closest('a[href^="#"]')) setView(null, { keepScroll: true });
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && view === 'noc' && !e.defaultPrevented) setView(null);
+  });
+  // print is always the one-page summary
+  window.addEventListener('beforeprint', () => { buildRecruiter(); });
+
+  (function bootView() {
+    let v = null;
+    try { v = new URLSearchParams(location.search).get('mode'); } catch (e) {}
+    if (v !== 'recruiter' && v !== 'noc') {
+      v = null;
+      try { if (localStorage.getItem(VIEW_KEY) === 'recruiter') v = 'recruiter'; } catch (e) {}
+    }
+    if (v) setView(v, { boot: true, quiet: v === 'recruiter' && !location.search });
+    else buildRecruiter();   // ready for print; it stays hidden
+  })();
 
 })();

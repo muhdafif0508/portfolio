@@ -73,12 +73,18 @@ To show real command output or config text under a device:
 
 1. Copy the text from your own lab report (never retype it from a screenshot). Remove keys, passwords and certificates.
 2. Save it as `labs/<lab-id>/<node-id>.txt`, e.g. `labs/lab-squid-vpn/sq.txt`.
-3. List the node in `LAB_OUTPUT` near the top of `main.js`: `const LAB_OUTPUT = { 'lab-squid-vpn': ['sq'] };`
+3. List the node in `LAB_OUTPUT` near the top of `main.js` with a label and a source line:
+   `'lab-squid-vpn': { sq: { name: 'squid.conf', src: 'from my BCN3043 project report (NSA project, p.24)' } }`
 
 Only listed nodes are fetched, so unlisted ones never cause a 404. The text types in quickly (instantly with reduced motion) and has a copy button.
 
+## Views: tl;dr and NOC wall
+- **tl;dr** (nav button, `?mode=recruiter`, console `tldr`): one screen with name, target role and date, location, the three labs (one line each from `tldr` on each lab in `LABS`), top results (`RESULTS` near the end of `main.js`), certs, CV and email. The choice is remembered in localStorage (`view`). Printing the page always prints this view.
+- **NOC** (nav button, `?mode=noc`, console `noc`): loads `js/noc.js` on demand and shows every lab, project, competition and cert as a sensor tile. Status comes from the data: a project with `status` is a warning, a project whose context says "concept" is paused, everything else is up. Clicking a tile goes to that item on the page. Esc closes it.
+
 ## Console extras
 - `show running-config afif`, `show ip interface brief`, `show version`: your profile as Cisco-style output, built from the data in `main.js` (plus `PROFILE` for the CGPA and links). The running config has a download link.
+- `noc`: opens the NOC wall view. `tldr` (or `recruiter`): opens the one-page summary.
 - `fix my network`: loads `js/fixnet.js` (only when typed) and starts a simulated troubleshooting challenge with three faults. The solved count is kept in the visitor's localStorage under `fixnet-solved`.
 
 ### Certification badges and Credly links
