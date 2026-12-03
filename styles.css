@@ -1450,7 +1450,7 @@ section[tabindex="-1"]:focus { outline: none; }
 }
 @keyframes menuIn { from { opacity: 0; transform: translateY(-6px); } }
 
-/* ---------- views: tl;dr (recruiter) and NOC wall ----------
+/* ---------- views: simple view (recruiter, ids say tldr) and NOC wall ----------
    Both replace the page under the header. The normal site stays the default. */
 .tldr-btn {
   margin-left: 8px; min-height: 40px; padding: 0 12px;
@@ -1478,7 +1478,7 @@ section[tabindex="-1"]:focus { outline: none; }
 .view-noc body > :not(.site-header):not(#noc):not(script) { display: none !important; }
 .view-recruiter .skip-intro, .view-noc .skip-intro { display: none !important; }
 
-/* tl;dr: one screen */
+/* simple view: one screen */
 .rc { padding-top: var(--s5); padding-bottom: var(--s7); }
 .rc-top { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); color: var(--muted); font-size: var(--t-xs); }
 .rc-exit { min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-sm); background: transparent; color: var(--fg); font: inherit; cursor: pointer; }

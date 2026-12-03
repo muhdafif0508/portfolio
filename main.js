@@ -1745,7 +1745,7 @@
   const cmdHist = [];
   let hIdx = 0;
   const COMMANDS = ['help', 'whoami', 'labs', 'projects', 'awards', 'tools', 'certs', 'journey', 'traceroute', 'ping', 'subnet', 'contact', 'theme', 'clear', 'sudo hire afif', 'resume', 'nmap afif.local', 'traceroute career', 'ssh recruiter@afif.local',
-    'show running-config afif', 'show ip interface brief', 'show version', 'fix my network', 'noc', 'tldr', 'subnet challenge'];
+    'show running-config afif', 'show ip interface brief', 'show version', 'fix my network', 'noc', 'simple view', 'subnet challenge'];
   const CV_URL = 'files/Afif-Roslan-CV.pdf';
   const cliPrompt = $('#cliPrompt');
   let mode = null;   // a console mode (the fix-my-network sim) takes over input while it runs
@@ -1868,7 +1868,7 @@
       'ping <labs|projects|tools|console|journey|contact>, subnet <ip/cidr>, subnet challenge, contact, theme, clear',
       'resume, nmap afif.local, traceroute career, ssh recruiter@afif.local',
       'show running-config afif, show ip interface brief, show version, fix my network',
-      'noc (dashboard of everything), tldr (one-page summary)'];
+      'noc (dashboard of everything), simple view (one-page summary)'];
     // IOS-style abbreviations: sh run afif, sh ip int br, sh ver
     const ios = low.replace(/^sh(o|ow)?\b/, 'show').replace(/\bint(e|er|erface)?\b/, 'interface').replace(/\bbr(i|ie|ief)?\b/, 'brief')
       .replace(/\brun(ning(-config)?)?\b/, 'running-config').replace(/\bver(s|si|sio|sion)?\b/, 'version').replace(/\s+/g, ' ');
@@ -1889,7 +1889,7 @@
         { dim: 'the camera demo only borrowed MediaPipe\'s built-in gestures to say hi.' }];
     }
     if (low === 'noc' || low === 'noc view') { setView('noc'); return [{ dim: 'Opening the NOC wall. Esc or "exit" brings you back.' }]; }
-    if (low === 'tldr' || low === 'tl;dr' || low === 'recruiter') { setView('recruiter'); return [{ dim: 'One-page summary on. Press the tl;dr button again for the full site.' }]; }
+    if (low === 'simple' || low === 'simple view' || low === 'tldr' || low === 'tl;dr' || low === 'recruiter') { setView('recruiter'); return [{ dim: 'Simple view on. Press the simple view button again for the full site.' }]; }
     if ((low === 'resume' || low === 'cv' || low.endsWith('resume.pdf')) && !track('cv-download')) { /* counted, falls through */ }
     if (low === 'resume' || low === 'cv' || low === 'get resume.pdf' || low === 'wget resume.pdf' || low === 'curl -o resume.pdf') {
       const a = el('a', { href: CV_URL, download: '' });
@@ -2183,11 +2183,11 @@
     lbFrom = null;
   });
 
-  /* ------------------------------------------------------------ views: tl;dr and NOC wall
-     Two other ways to read the same data. tl;dr is one screen for a recruiter
+  /* ------------------------------------------------------------ views: simple view and NOC wall
+     Two other ways to read the same data. Simple view (id tldr) is one screen for a recruiter
      (also what gets printed); the NOC wall shows everything as monitoring
      sensors and lives in js/noc.js, loaded only when opened.
-     ?mode=recruiter or ?mode=noc opens one directly; tl;dr is remembered. */
+     ?mode=recruiter or ?mode=noc opens one directly; simple view is remembered. */
   const tldrBtn = $('#tldrBtn'), nocBtn = $('#nocBtn');
   const VIEW_KEY = 'view';
   // top results, from the highlights and AWARDS (the Huawei ICT national stage is a result, not an award)
@@ -2202,7 +2202,7 @@
     if (rcEl) return rcEl;
     const certs = CERTS.map((c) => esc(c.name) + (c.note ? ` <em>(${esc(c.note)})</em>` : '')).join(' · ');
     rcEl = el('section', { id: 'tldr', class: 'rc wrap', 'aria-labelledby': 'rcName', hidden: '' },
-      `<div class="rc-top mono"><span>$ cat afif.tldr</span>` +
+      `<div class="rc-top mono"><span>$ cat afif.summary</span>` +
       `<button type="button" class="rc-exit" data-view-exit>full site <span aria-hidden="true">&rarr;</span></button></div>` +
       `<h1 class="rc-name display" id="rcName" tabindex="-1">${esc(PROFILE.name)}</h1>` +
       `<p class="rc-role">Network internship from <strong>${esc(PROFILE.start)}</strong> · ${esc(PROFILE.where)}</p>` +
