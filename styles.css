@@ -1710,3 +1710,16 @@ section[tabindex="-1"]:focus { outline: none; }
 }
 @media print { .sq-toast { display: none !important; } }
 .sq-back { border: 0; background: none; font: inherit; cursor: pointer; }
+
+/* ---------- sound toggle ---------- */
+.sfx-btn {
+  display: inline-grid; place-items: center; margin-left: 8px; width: 40px; height: 40px; padding: 0;
+  border-radius: var(--r-sm); border: 1px solid var(--line); background: transparent; color: var(--fg); cursor: pointer;
+}
+.sfx-btn:hover { border-color: var(--fg); }
+.sfx-btn .sfx-x { display: none; }
+.sfx-btn[aria-pressed="false"] { color: var(--muted); }
+.sfx-btn[aria-pressed="false"] .sfx-wave { display: none; }
+.sfx-btn[aria-pressed="false"] .sfx-x { display: inline; }
+@media (max-width: 560px) { .sfx-btn { margin-left: 6px; width: 36px; } }
+@media print { .sfx-btn { display: none !important; } }

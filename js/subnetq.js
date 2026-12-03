@@ -94,6 +94,7 @@
       const q = qs[i];
       q.ok = q.check(v);
       if (q.ok) score++;
+      document.dispatchEvent(new CustomEvent('sfx', { detail: q.ok ? 'ok' : 'no' }));
       body.querySelectorAll('input, .sq-opt, .sq-go').forEach((x) => { x.disabled = true; });
       if (q.opts) body.querySelectorAll('.sq-opt').forEach((b) => b.classList.toggle('right', b.dataset.v === q.a));
       if (src && src.classList) src.classList.add(q.ok ? 'ok' : 'no');

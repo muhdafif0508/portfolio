@@ -67,6 +67,7 @@
       if (g === 'ILoveYou' && !unlocked()) {
         try { localStorage.setItem(UNLOCK_KEY, '1'); } catch (e) {}
         showReward();
+        document.dispatchEvent(new CustomEvent('sfx', { detail: 'unlock' }));
         opts.onUnlock && opts.onUnlock();
       }
     }

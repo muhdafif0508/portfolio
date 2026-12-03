@@ -30,7 +30,13 @@
   }
   /* events: cv-download, email-copy, recruiter-on, noc-on, challenge-solved
      (fix my network), subnet-challenge (finished), camera-demo (camera started) */
-  const track = (name) => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, event: true }); } catch (e) {} };
+  // sound for some events: js/sfx.js listens for 'sfx' (nothing happens if it isn't loaded)
+  const sfx = (n) => document.dispatchEvent(new CustomEvent('sfx', { detail: n }));
+  const SFX_FOR = { 'cv-download': 'cv', 'challenge-solved': 'solve' };
+  const track = (name) => {
+    if (SFX_FOR[name]) sfx(SFX_FOR[name]);
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, event: true }); } catch (e) {}
+  };
 
   /* ------------------------------------------------------------ icons */
   const ICON = {
@@ -1745,7 +1751,7 @@
   const cmdHist = [];
   let hIdx = 0;
   const COMMANDS = ['help', 'whoami', 'labs', 'projects', 'awards', 'tools', 'certs', 'journey', 'traceroute', 'ping', 'subnet', 'contact', 'theme', 'clear', 'sudo hire afif', 'resume', 'nmap afif.local', 'traceroute career', 'ssh recruiter@afif.local',
-    'show running-config afif', 'show ip interface brief', 'show version', 'fix my network', 'noc', 'simple view', 'subnet challenge'];
+    'show running-config afif', 'show ip interface brief', 'show version', 'fix my network', 'noc', 'simple view', 'subnet challenge', 'sound on', 'sound off'];
   const CV_URL = 'files/Afif-Roslan-CV.pdf';
   const cliPrompt = $('#cliPrompt');
   let mode = null;   // a console mode (the fix-my-network sim) takes over input while it runs
@@ -1868,7 +1874,7 @@
       'ping <labs|projects|tools|console|journey|contact>, subnet <ip/cidr>, subnet challenge, contact, theme, clear',
       'resume, nmap afif.local, traceroute career, ssh recruiter@afif.local',
       'show running-config afif, show ip interface brief, show version, fix my network',
-      'noc (dashboard of everything), simple view (one-page summary)'];
+      'noc (dashboard of everything), simple view (one-page summary), sound on|off'];
     // IOS-style abbreviations: sh run afif, sh ip int br, sh ver
     const ios = low.replace(/^sh(o|ow)?\b/, 'show').replace(/\bint(e|er|erface)?\b/, 'interface').replace(/\bbr(i|ie|ief)?\b/, 'brief')
       .replace(/\brun(ning(-config)?)?\b/, 'running-config').replace(/\bver(s|si|sio|sion)?\b/, 'version').replace(/\s+/g, ' ');
@@ -1887,6 +1893,11 @@
         'You found the hidden command. Thanks for signing back.',
         'My FYP turns signs into text with its own trained model;',
         { dim: 'the camera demo only borrowed MediaPipe\'s built-in gestures to say hi.' }];
+    }
+    if (low === 'sound on' || low === 'sound off' || low === 'sound') {
+      if (!window.SFX) return [{ err: 'sound: not available' }];
+      if (low !== 'sound') window.SFX.set(low === 'sound on');
+      return ['sound ' + (window.SFX.isOn() ? 'on' : 'off') + (low === 'sound' ? '. Use sound on or sound off.' : '')];
     }
     if (low === 'noc' || low === 'noc view') { setView('noc'); return [{ dim: 'Opening the NOC wall. Esc or "exit" brings you back.' }]; }
     if (low === 'simple' || low === 'simple view' || low === 'tldr' || low === 'tl;dr' || low === 'recruiter') { setView('recruiter'); return [{ dim: 'Simple view on. Press the simple view button again for the full site.' }]; }
