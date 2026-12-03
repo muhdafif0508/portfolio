@@ -1,7 +1,7 @@
 /* UI blips (Web Audio). Specials: dispatch CustomEvent('sfx', {detail: name}) on document */
 (function () {
   const VOL = 0.05; // master volume: peak gain, 0 to 1
-  const D = document, KEY = 'sound', SEL = 'button, a[href], [role="button"]', now = () => performance.now();
+  const D = document, KEY = 'sound', SEL = 'button, a[href], [role="button"]', HOV = SEL + ', .tool', now = () => performance.now();
   let ctx, on = true, lastHov = 0, hovEl, lastFx = -1e9;
   try { const s = localStorage.getItem(KEY); on = s ? s === 'on' : !matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
@@ -44,7 +44,7 @@
     hovEl = el; lastHov = now();
     play('hover');
   }
-  D.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') hover(e.target.closest(SEL)); });
+  D.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') hover(e.target.closest(HOV)); });
   D.addEventListener('pointerout', (e) => { if (hovEl && !hovEl.contains(e.relatedTarget)) hovEl = null; });
   D.addEventListener('focusin', (e) => {
     const el = e.target.closest && e.target.closest(SEL);

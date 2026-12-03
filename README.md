@@ -83,7 +83,7 @@ Only listed nodes are fetched, so unlisted ones never cause a 404. The text type
 - **NOC** (nav button, `?mode=noc`, console `noc`): loads `js/noc.js` on demand and shows every lab, project, competition and cert as a sensor tile. Status comes from the data: `stage: 'paused'` on a project is grey (nothing built), any other `stage` or a `status` is amber, everything else is up. Clicking a tile goes to that item on the page. Esc closes it.
 
 ## UI sounds
-`js/sfx.js` (deferred, about 3.4 KB) makes short blips with the Web Audio API: a soft tick on hover or keyboard focus, a blip on click or tap, and special sounds for the CV download, a fix-my-network solve, subnet challenge right/wrong answers and the camera unlock. Nothing plays before the first click or key press. The speaker button in the header or `sound on` / `sound off` in the console toggles it (saved in localStorage as `sound`). It defaults to off for visitors with reduced motion and mutes while the tab is hidden.
+`js/sfx.js` (deferred, about 3.4 KB) makes short blips with the Web Audio API: a soft tick on hover (buttons, links and the tool tiles) or keyboard focus, a blip on click or tap, and special sounds for the CV download, a fix-my-network solve, subnet challenge right/wrong answers and the camera unlock. Nothing plays before the first click or key press. The speaker button in the header or `sound on` / `sound off` in the console toggles it (saved in localStorage as `sound`). It defaults to off for visitors with reduced motion and mutes while the tab is hidden.
 
 Volume: change `VOL` at the top of `js/sfx.js` (peak gain, default `0.05`; `0.1` is about twice as loud). Other scripts can trigger a sound with `document.dispatchEvent(new CustomEvent('sfx', { detail: 'ok' }))`.
 
