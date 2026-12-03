@@ -119,7 +119,7 @@
      Labs without stats simply don't show the row. */
   const LABS = [
     {
-      course: 'BCN3043',
+      course: 'BCN3023',
       tag: ['PRTG', 'SNMP', 'Cisco IOS', 'Python'],
       title: 'Network monitoring with FCAPS',
       id: 'lab-prtg',
@@ -223,6 +223,7 @@
   };
 
   /* group: the subheading a project sits under (in this order). status: shows an amber pill.
+     stage (NOC view only): 'paused' = nothing built yet (grey), any other text = still running (amber).
      id: the photo folder name. Put pictures in photos/<id>/ and run tools/build-gallery.py (see README). */
   const PROJECT_GROUPS = ['Final year project', 'Networking', 'Coursework', 'Personal', 'Competitions'];
   const PROJECTS = [
@@ -236,10 +237,10 @@
 
     { id: 'ctf-search', group: 'Personal', context: 'Security tooling', title: 'CTF writeup search', body: 'Search over CTF writeups that combines keyword matching (TF-IDF) with meaning-based search (sentence-transformers). Built to study reverse engineering techniques faster.', stack: 'Python, TF-IDF, sentence-transformers' },
     { id: 'kali-lab', group: 'Personal', context: 'CTF', title: 'Kali Linux CTF lab', body: 'A Kali VM set up from scratch with tools for web, crypto, forensics and reversing, and Burp Suite proxied through Firefox. Used during HackNyx 2026.', stack: 'Kali, Burp Suite, Volatility, Ghidra' },
-    { id: 'gridmind', group: 'Personal', context: 'Concept design', title: 'GridMind', body: 'A platform concept where AI agents trade energy within community microgrids, using LLMs, digital twins and graph neural networks, mapped to Huawei cloud and IoT services. Design only.', stack: 'LLMs, GNNs, digital twins, Huawei ModelArts and IoTDA' },
-    { id: 'forex-bot', group: 'Personal', context: 'Exploration', title: 'Forex trading bot', body: 'Explored a Python bot for MetaTrader 5 that uses LightGBM to predict gold (XAUUSD) price moves.', stack: 'Python, LightGBM, MetaTrader 5' },
+    { id: 'gridmind', stage: 'paused', group: 'Personal', context: 'Concept design', title: 'GridMind', body: 'A platform concept where AI agents trade energy within community microgrids, using LLMs, digital twins and graph neural networks, mapped to Huawei cloud and IoT services. Design only.', stack: 'LLMs, GNNs, digital twins, Huawei ModelArts and IoTDA' },
+    { id: 'forex-bot', stage: 'paused', group: 'Personal', context: 'Exploration', title: 'Forex trading bot', body: 'Explored a Python bot for MetaTrader 5 that uses LightGBM to predict gold (XAUUSD) price moves.', stack: 'Python, LightGBM, MetaTrader 5' },
 
-    { id: 'huawei-ict', group: 'Competitions', context: 'Huawei · Network Track', title: 'Huawei ICT Competition 2026–2027', body: 'Passed the preliminary exam and reached the national stage of the Network Track.', stack: 'National stage' },
+    { id: 'huawei-ict', stage: 'results pending', group: 'Competitions', context: 'Huawei · Network Track', title: 'Huawei ICT Competition 2026–2027', body: 'Passed the preliminary exam and reached the national stage of the Network Track.', stack: 'National stage' },
     { id: 'huawei-sales-elite', group: 'Competitions', context: 'Huawei · team', title: 'Huawei Sales Elite Challenge Malaysia 2026', body: 'A sales pitch and business case. 1st runner-up in B2B pitching Huawei Digital Power/FusionSolar, 2nd runner-up in B2C with a go-to-market plan for wearables.', stack: '1st runner-up B2B · 2nd runner-up B2C' },
     { id: 'hacknyx', group: 'Competitions', context: 'GMi CYSEC · 24-hour Jeopardy CTF', title: 'HackNyx 2026 CTF', body: 'Worked on memory and disk forensics, SQL injection, binary reversing and audio decoding challenges.', stack: 'Forensics, SQL injection, reversing, audio' }
   ];
@@ -2132,7 +2133,10 @@
   function nocData() {
     return {
       labs: LABS.map((l) => ({ id: l.id, name: l.title, course: l.course, tags: l.tag })),
-      projects: PROJECTS.map((p) => ({ id: 'p-' + p.id, name: p.title, group: p.group, context: p.context, status: p.status || '' })),
+      projects: PROJECTS.map((p) => {
+        const j = JOURNEY.find((x) => x.title === p.title || p.title.startsWith(x.title));
+        return { id: 'p-' + p.id, name: p.title, group: p.group, context: p.context, status: p.status || '', stage: p.stage || '', when: j ? j.when : '' };
+      }),
       certs: CERTS.map((c, i) => ({ id: 'cert-' + i, name: c.name, note: c.note || '', date: c.date }))
     };
   }

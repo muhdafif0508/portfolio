@@ -80,7 +80,7 @@ Only listed nodes are fetched, so unlisted ones never cause a 404. The text type
 
 ## Views: tl;dr and NOC wall
 - **tl;dr** (nav button, `?mode=recruiter`, console `tldr`): one screen with name, target role and date, location, the three labs (one line each from `tldr` on each lab in `LABS`), top results (`RESULTS` near the end of `main.js`), certs, CV and email. The choice is remembered in localStorage (`view`). Printing the page always prints this view.
-- **NOC** (nav button, `?mode=noc`, console `noc`): loads `js/noc.js` on demand and shows every lab, project, competition and cert as a sensor tile. Status comes from the data: a project with `status` is a warning, a project whose context says "concept" is paused, everything else is up. Clicking a tile goes to that item on the page. Esc closes it.
+- **NOC** (nav button, `?mode=noc`, console `noc`): loads `js/noc.js` on demand and shows every lab, project, competition and cert as a sensor tile. Status comes from the data: `stage: 'paused'` on a project is grey (nothing built), any other `stage` or a `status` is amber, everything else is up. Clicking a tile goes to that item on the page. Esc closes it.
 
 ## Console extras
 - `show running-config afif`, `show ip interface brief`, `show version`: your profile as Cisco-style output, built from the data in `main.js` (plus `PROFILE` for the CGPA and links). The running config has a download link.
