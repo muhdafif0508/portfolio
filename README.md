@@ -82,6 +82,17 @@ Only listed nodes are fetched, so unlisted ones never cause a 404. The text type
 - **tl;dr** (nav button, `?mode=recruiter`, console `tldr`): one screen with name, target role and date, location, the three labs (one line each from `tldr` on each lab in `LABS`), top results (`RESULTS` near the end of `main.js`), certs, CV and email. The choice is remembered in localStorage (`view`). Printing the page always prints this view.
 - **NOC** (nav button, `?mode=noc`, console `noc`): loads `js/noc.js` on demand and shows every lab, project, competition and cert as a sensor tile. Status comes from the data: `stage: 'paused'` on a project is grey (nothing built), any other `stage` or a `status` is amber, everything else is up. Clicking a tile goes to that item on the page. Esc closes it.
 
+## Visitor stats (GoatCounter)
+No cookies, loaded async, and off until you set it up:
+
+1. Sign up free at https://www.goatcounter.com and pick a code, e.g. `afif` (your dashboard is then https://afif.goatcounter.com).
+2. Put that code in `GOATCOUNTER` near the top of `main.js`: `const GOATCOUNTER = 'afif';`
+
+Left empty, no script loads. Page views are counted automatically; these events are counted too: `cv-download`, `email-copy`, `recruiter-on`, `noc-on`, `challenge-solved` (fix my network), `subnet-challenge` (finished), `camera-demo` (camera started).
+
+## Subnet challenge
+"challenge me" on the subnet calculator (or `subnet challenge` in the console) loads `js/subnetq.js` and asks five random questions against the clock: network address, broadcast, usable hosts, mask from CIDR, and which subnet an IP is in. Private address ranges only. The best score is kept in localStorage (`subnet-best`). "share score" copies a link like `?subnet=4of5-38s`; opening it shows a "beat 4/5 in 38s" banner that starts the challenge.
+
 ## Camera demo (FYP card)
 "try it with your camera" sits in the FYP card (`camera: true` on the project). Nothing loads until it's pressed: then the browser asks for the camera, and only after that `js/wave.js` loads MediaPipe Tasks Vision 1.2.3 (GestureRecognizer, default model, about 23 MB the first time) from jsDelivr and Google's model storage. Open palm = hello, thumbs up = nice, thumb + index + pinky = i love you, which unlocks the hidden console command `sign` (stored in localStorage as `wave-unlocked`). The camera stops on close, when the tab is hidden and when the panel scrolls out of view. The button is hidden where the browser has no camera API, which includes plain http (it works on https and on localhost).
 

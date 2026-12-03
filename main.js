@@ -16,6 +16,20 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const EMAIL = ['muhammadafif.roslan', 'gmail.com'].join('@');
+
+  /* Visitor stats (GoatCounter: no cookies, loaded async). Paste your GoatCounter
+     code here, the part before .goatcounter.com, e.g. 'afif' for
+     https://afif.goatcounter.com. Left empty, nothing loads and nothing is counted. */
+  const GOATCOUNTER = '';
+  if (/^[a-z0-9-]+$/i.test(GOATCOUNTER)) {
+    const gc = document.createElement('script');
+    gc.async = true;
+    gc.src = 'https://gc.zgo.at/count.js';
+    gc.dataset.goatcounter = `https://${GOATCOUNTER}.goatcounter.com/count`;
+    document.head.appendChild(gc);
+  }
+  /* events: cv-download, email-copy, recruiter-on, noc-on, challenge-solved
+     (fix my network), subnet-challenge (finished), camera-demo (camera started) */
   const track = (name) => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, event: true }); } catch (e) {} };
 
   /* ------------------------------------------------------------ icons */
@@ -358,6 +372,7 @@
           copyBtn.textContent = 'copied';
           copyBtn.classList.add('ok');
           done('address copied');
+          track('email-copy');
           clearTimeout(t);
           t = setTimeout(() => { copyBtn.textContent = 'copy'; copyBtn.classList.remove('ok'); }, 1800);
         }).catch(() => {});
@@ -570,6 +585,12 @@
       if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
       target.focus({ preventScroll: true });
     }
+  }
+  // scroll so an element sits just under the header; offsetTop ignores any
+  // entrance transform the element may be in the middle of
+  function scrollUnder(t) {
+    let y = 0; for (let n = t; n; n = n.offsetParent) y += n.offsetTop;
+    root.style.scrollBehavior = 'auto'; scrollTo(0, Math.max(0, y - 88)); root.style.scrollBehavior = '';
   }
   function route(target, moveFocus = true) {
     if (reduced || routing) { jumpTo(target, moveFocus); replay(target); return; }
@@ -1674,13 +1695,57 @@
     presetWrap.appendChild(el('button', { type: 'button', onclick: () => { subIn.value = v; renderSubnet(); } }, v)));
   renderSubnet();
 
+  /* subnet "challenge me": js/subnetq.js loads on the first start.
+     A shared link (?subnet=4of5-38s) shows a "beat 4/5 in 38s" banner. */
+  const subCard = $('.subnet');
+  const subHead = el('div', { class: 'subnet-head' });
+  const subLabel = $('.subnet-label');
+  subLabel.before(subHead);
+  subHead.appendChild(subLabel);
+  const sqBtn = el('button', { type: 'button', class: 'sq-btn mono' }, 'challenge me');
+  subHead.appendChild(sqBtn);
+  const sqHost = el('div', { class: 'sq', role: 'region', 'aria-label': 'Subnet challenge', hidden: '' });
+  subCard.appendChild(sqHost);
+  let sqLoading = null, sqTarget = null;
+  try {
+    const m = (new URLSearchParams(location.search).get('subnet') || '').match(/^([0-5])of5-(\d{1,4})s$/);
+    if (m) sqTarget = { score: +m[1], time: Math.max(1, +m[2]) };
+  } catch (e) {}
+  function startSubnetQ() {
+    sqLoading = sqLoading || loadScript('js/subnetq.js');
+    return sqLoading.then(() => {
+      subCard.classList.add('sq-on');
+      subLabel.textContent = 'Subnet challenge';
+      sqHost.hidden = false;
+      window.SubnetQ.start(sqHost, {
+        track, target: sqTarget,
+        onExit: () => { subCard.classList.remove('sq-on'); subLabel.textContent = 'Subnet calculator'; sqHost.hidden = true; sqBtn.focus({ preventScroll: true }); }
+      });
+    }).catch(() => { sqLoading = null; });
+  }
+  sqBtn.addEventListener('click', startSubnetQ);
+  if (sqTarget) {
+    const bar = el('div', { class: 'sq-toast mono', role: 'status' },
+      `<span>Someone scored ${sqTarget.score}/5 in ${sqTarget.time}s on my subnet challenge.</span>` +
+      `<button type="button" class="sq-toast-go">beat ${sqTarget.score}/5 in ${sqTarget.time}s →</button>` +
+      `<button type="button" class="sq-toast-x" aria-label="Dismiss">&times;</button>`);
+    document.body.appendChild(bar);
+    bar.querySelector('.sq-toast-x').addEventListener('click', () => bar.remove());
+    bar.querySelector('.sq-toast-go').addEventListener('click', () => {
+      bar.remove();
+      if (typeof setView === 'function') setView(null, { keepScroll: true });
+      scrollUnder(subCard);
+      startSubnetQ();
+    });
+  }
+
   /* ------------------------------------------------------------ console */
   const termBody = $('#termBody');
   const cli = $('#cli');
   const cmdHist = [];
   let hIdx = 0;
   const COMMANDS = ['help', 'whoami', 'labs', 'projects', 'awards', 'tools', 'certs', 'journey', 'traceroute', 'ping', 'subnet', 'contact', 'theme', 'clear', 'sudo hire afif', 'resume', 'nmap afif.local', 'traceroute career', 'ssh recruiter@afif.local',
-    'show running-config afif', 'show ip interface brief', 'show version', 'fix my network', 'noc', 'tldr'];
+    'show running-config afif', 'show ip interface brief', 'show version', 'fix my network', 'noc', 'tldr', 'subnet challenge'];
   const CV_URL = 'files/Afif-Roslan-CV.pdf';
   const cliPrompt = $('#cliPrompt');
   let mode = null;   // a console mode (the fix-my-network sim) takes over input while it runs
@@ -1800,7 +1865,7 @@
     if (!cmd) return [];
     if (low === 'help') return [
       'whoami, labs, projects, awards, tools [network|cloud|systems|security|fyp|dev & data], certs, journey',
-      'ping <labs|projects|tools|console|journey|contact>, subnet <ip/cidr>, contact, theme, clear',
+      'ping <labs|projects|tools|console|journey|contact>, subnet <ip/cidr>, subnet challenge, contact, theme, clear',
       'resume, nmap afif.local, traceroute career, ssh recruiter@afif.local',
       'show running-config afif, show ip interface brief, show version, fix my network',
       'noc (dashboard of everything), tldr (one-page summary)'];
@@ -1884,6 +1949,7 @@
       ping(n.id, true);
       return ['reply from ' + n.id + ': ' + replyOf(n), { dim: '(also lit up on the topology at the top)' }];
     }
+    if (low === 'subnet challenge' || low === 'challenge me') { startSubnetQ(); return [{ dim: 'Subnet challenge started in the calculator panel. Five questions, the clock is running.' }]; }
     if (low.startsWith('subnet')) {
       const r = subnet(arg);
       if (!r) return [{ err: 'usage: subnet 192.168.10.0/26' }];
@@ -2227,9 +2293,7 @@
     setView(null, { keepScroll: true });
     if (!t) return;
     requestAnimationFrame(() => {
-      // offsetTop ignores the entrance transform the card may be in the middle of
-      let y = 0; for (let n = t; n; n = n.offsetParent) y += n.offsetTop;
-      root.style.scrollBehavior = 'auto'; scrollTo(0, Math.max(0, y - 88)); root.style.scrollBehavior = '';
+      scrollUnder(t);
       if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
       t.focus({ preventScroll: true });
       t.classList.remove('hit'); void t.offsetWidth; t.classList.add('hit');
