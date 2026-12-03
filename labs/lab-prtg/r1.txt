@@ -1,0 +1,41 @@
+en
+conf t
+Hostname Router
+no ip domain-lookup
+interface GigabitEthernet0/0
+no ip address
+shutdown
+exit
+interface GigabitEthernet0/1
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+interface GigabitEthernet0/1.10
+encapsulation dot1Q 10
+ip address 192.168.10.254 255.255.255.0
+exit
+interface GigabitEthernet0/1.20
+encapsulation dot1Q 20
+ip address 192.168.20.254 255.255.255.0
+exit
+interface GigabitEthernet0/1.99
+encapsulation dot1Q 99
+ip address 192.168.99.254 255.255.255.0
+exit
+interface Serial0/0/0
+no ip address
+shutdown
+exit
+interface Serial0/0/1
+no ip address
+shutdown
+exit
+interface Vlan1
+no ip address
+shutdown
+exit
+line vty 0 4
+login
+exit
+end
+write memory

@@ -1,0 +1,37 @@
+enable
+configure terminal
+hostname SWDistribution
+no ip domain-lookup
+vlan 10
+name VLAN10
+exit
+vlan 20
+name VLAN20
+exit
+vlan 99
+name MANAGEMENT
+exit
+interface FastEthernet0/10
+switchport mode trunk
+switchport trunk allowed vlan 10
+exit
+interface FastEthernet0/20
+switchport mode trunk
+switchport trunk allowed vlan 20
+exit
+interface GigabitEthernet0/1
+switchport mode trunk
+exit
+interface Vlan99
+ip address 192.168.99.1 255.255.255.0
+no shutdown
+exit
+ip default-gateway 192.168.99.254
+line vty 0 4
+login
+exit
+line vty 5 15
+login
+exit
+end
+write memory
