@@ -1594,7 +1594,7 @@
     btn.addEventListener('click', () => {
       if (!panel.hidden) { waveApi && waveApi.close(); return; }
       btn.disabled = true;
-      waveLoading = waveLoading || loadScript('js/wave.js');
+      waveLoading = waveLoading || loadScript('js/wave.js?v=eba754d7');
       waveLoading.then(() => {
         if (!waveApi) waveApi = window.Wave.mount(panel, {
           track, reduced,
@@ -1718,7 +1718,7 @@
     if (m) sqTarget = { score: +m[1], time: Math.max(1, +m[2]) };
   } catch (e) {}
   function startSubnetQ() {
-    sqLoading = sqLoading || loadScript('js/subnetq.js');
+    sqLoading = sqLoading || loadScript('js/subnetq.js?v=1a17335f');
     return sqLoading.then(() => {
       subCard.classList.add('sq-on');
       subLabel.textContent = 'Subnet challenge';
@@ -1854,7 +1854,7 @@
   }
   function startFix() {
     print('loading the simulated network...', 'dim');
-    fixLoading = fixLoading || loadScript('js/fixnet.js');
+    fixLoading = fixLoading || loadScript('js/fixnet.js?v=ee8c30d6');
     fixLoading.then(() => {
       mode = window.FixNet.start({
         host: $('#fixnet'), print, printNode, track, reduced, blink: blinkPkt,
@@ -2254,7 +2254,7 @@
   }
   function openNoc() {
     if (nocEl) return Promise.resolve(nocEl);
-    nocLoading = nocLoading || loadScript('js/noc.js');
+    nocLoading = nocLoading || loadScript('js/noc.js?v=5f9ab0fd');
     return nocLoading.then(() => {
       nocEl = el('section', { id: 'noc', class: 'noc mono', 'data-theme': 'dark', 'aria-label': 'NOC view', hidden: '' });
       window.NocWall.render(nocEl, nocData(), { reduced, exit: () => setView(null), go: goItem });

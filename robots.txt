@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# UPDATE if the site lives somewhere else
-Sitemap: https://muhdafif0508.github.io/sitemap.xml
+Sitemap: https://afifroslan.vercel.app/sitemap.xml

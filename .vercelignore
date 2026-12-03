@@ -1,0 +1,7 @@
+# repo-only files, not part of the site
+/tools
+/docs
+/README.md
+/.gitignore
+/labs/README.md
+/photos
