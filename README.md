@@ -82,6 +82,9 @@ Only listed nodes are fetched, so unlisted ones never cause a 404. The text type
 - **tl;dr** (nav button, `?mode=recruiter`, console `tldr`): one screen with name, target role and date, location, the three labs (one line each from `tldr` on each lab in `LABS`), top results (`RESULTS` near the end of `main.js`), certs, CV and email. The choice is remembered in localStorage (`view`). Printing the page always prints this view.
 - **NOC** (nav button, `?mode=noc`, console `noc`): loads `js/noc.js` on demand and shows every lab, project, competition and cert as a sensor tile. Status comes from the data: `stage: 'paused'` on a project is grey (nothing built), any other `stage` or a `status` is amber, everything else is up. Clicking a tile goes to that item on the page. Esc closes it.
 
+## Camera demo (FYP card)
+"try it with your camera" sits in the FYP card (`camera: true` on the project). Nothing loads until it's pressed: then the browser asks for the camera, and only after that `js/wave.js` loads MediaPipe Tasks Vision 1.2.3 (GestureRecognizer, default model, about 23 MB the first time) from jsDelivr and Google's model storage. Open palm = hello, thumbs up = nice, thumb + index + pinky = i love you, which unlocks the hidden console command `sign` (stored in localStorage as `wave-unlocked`). The camera stops on close, when the tab is hidden and when the panel scrolls out of view. The button is hidden where the browser has no camera API, which includes plain http (it works on https and on localhost).
+
 ## Console extras
 - `show running-config afif`, `show ip interface brief`, `show version`: your profile as Cisco-style output, built from the data in `main.js` (plus `PROFILE` for the CGPA and links). The running config has a download link.
 - `noc`: opens the NOC wall view. `tldr` (or `recruiter`): opens the one-page summary.

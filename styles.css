@@ -1592,3 +1592,48 @@ section[tabindex="-1"]:focus { outline: none; }
 }
 .rc-acts .btn-primary .btn-meta { color: var(--on-signal); border-color: color-mix(in oklab, var(--on-signal) 35%, transparent); }
 .view-recruiter .nav-pkt, .view-noc .nav-pkt { opacity: 0 !important; }
+
+/* ---------- wave to unlock (FYP camera demo) ---------- */
+.wave-btn {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: var(--s4);
+  min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--r-sm);
+  background: transparent; color: var(--fg); font-size: var(--t-xs); cursor: pointer; transition: border-color .15s;
+}
+.wave-btn:hover { border-color: var(--fg); }
+.wave-btn[aria-expanded="true"] { border-color: var(--signal-ink); }
+.wave-btn:disabled { cursor: progress; opacity: .7; }
+.wave-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--err); }
+.wave { grid-column: 2 / -1; margin-top: var(--s4); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: var(--term); color: var(--term-fg); }
+.wave[hidden] { display: none; }
+.wave-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 40px; padding: 0 8px 0 14px; font-size: 11.5px; color: #8C9A94; border-bottom: 1px solid #26312D; }
+.wave-x { min-height: 30px; padding: 0 10px; border: 1px solid #2A3632; border-radius: var(--r-sm); background: transparent; color: var(--term-fg); font: inherit; cursor: pointer; }
+.wave-x:hover { border-color: #C6F432; color: #C6F432; }
+.wave-x kbd { font: inherit; color: #8C9A94; }
+.wave-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.wave-stage { position: relative; aspect-ratio: 4 / 3; background: #000; }
+.wave-stage video, .wave-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.wave-msg { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; font-size: 13px; color: var(--term-fg); background: rgba(7, 10, 9, .82); }
+.wave-msg[hidden] { display: none; }
+.wave-msg p { margin: 0; max-width: 36ch; }
+.wave-retry { min-height: 36px; padding: 0 14px; border: 1px solid #C6F432; border-radius: var(--r-sm); background: transparent; color: #C6F432; font: inherit; cursor: pointer; }
+.wave-cap { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 10px 14px; background: rgba(7, 10, 9, .78); text-align: center; font-size: 15px; min-height: 1em; }
+.wave-cap:has(.wave-word:empty) { display: none; }
+.wave-word { color: #8C9A94; }
+.wave-word.on { color: #C6F432; font-weight: 600; font-size: 20px; }
+.wave-side { padding: 16px 18px; font-size: 13px; display: flex; flex-direction: column; gap: 10px; }
+.wave-h { margin: 0; font-size: 11.5px; color: #8C9A94; }
+.wave-keys { list-style: none; margin: 0; padding: 0; border-top: 1px solid #26312D; }
+.wave-keys li { display: flex; flex-direction: column; gap: 2px; padding: 8px 0 8px 10px; border-bottom: 1px solid #26312D; border-left: 2px solid transparent; font-size: 12.5px; }
+.wave-keys b { font-weight: 500; }
+.wave-keys span { color: #8C9A94; }
+.wave-keys li.on { border-left-color: #C6F432; }
+.wave-keys li.on span { color: #C6F432; }
+.wave-reward { margin: 0; padding: 10px 12px; border: 1px solid #C6F432; border-radius: var(--r-sm); color: var(--term-fg); }
+.wave-reward code { font-family: var(--f-mono); color: #C6F432; }
+.wave-note { margin: 0; font-size: 12px; color: #8C9A94; }
+.wave-push { margin-top: auto; }
+@media (max-width: 860px) {
+  .wave { grid-column: 1 / -1; }
+  .wave-grid { grid-template-columns: 1fr; }
+}
+@media print { .wave-btn, .wave { display: none !important; } }

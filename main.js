@@ -227,7 +227,7 @@
      id: the photo folder name. Put pictures in photos/<id>/ and run tools/build-gallery.py (see README). */
   const PROJECT_GROUPS = ['Final year project', 'Networking', 'Coursework', 'Personal', 'Competitions'];
   const PROJECTS = [
-    { id: 'fyp', group: 'Final year project', context: 'Final year project', title: 'Sign Language Recognition and Interpretation System', body: 'Reads hand gestures from a camera in real time and turns them into text. MediaPipe tracks the hand, and a TensorFlow/Keras dense neural network classifies each sign. Phones can act as the camera or as remote screens through Firebase and MQTT.', stack: 'Python, OpenCV, MediaPipe, TensorFlow/Keras, Firebase, MQTT', status: 'in progress', feature: true },
+    { id: 'fyp', camera: true, group: 'Final year project', context: 'Final year project', title: 'Sign Language Recognition and Interpretation System', body: 'Reads hand gestures from a camera in real time and turns them into text. MediaPipe tracks the hand, and a TensorFlow/Keras dense neural network classifies each sign. Phones can act as the camera or as remote screens through Firebase and MQTT.', stack: 'Python, OpenCV, MediaPipe, TensorFlow/Keras, Firebase, MQTT', status: 'in progress', feature: true },
 
     { id: 'opnet', group: 'Networking', context: 'BCN3063 · Distributed & Parallel Computing, group', title: 'OPNET network simulation', body: 'Simulating network performance in OPNET as a group project.', stack: 'OPNET', status: 'in progress' },
 
@@ -1427,7 +1427,8 @@
     const items = GAL[p.id] || [], n = items.length;
     const pad = (k) => String(k).padStart(2, '0');
     const head = `<span class="proj-ctx">${esc(p.context)}${p.status ? ` <span class="wip">${esc(p.status)}</span>` : ''}</span><h3>${esc(p.title)}</h3>`;
-    const body = `<p>${esc(p.body)}</p><div class="stack">${esc(p.stack)}</div>`;
+    const body = `<p>${esc(p.body)}</p><div class="stack">${esc(p.stack)}</div>` +
+      (p.camera ? `<button type="button" class="wave-btn mono" data-wave hidden><span class="wave-dot" aria-hidden="true"></span>try it with your camera</button>` : '');
     if (!n) {
       return `<article class="proj${p.feature ? ' feature' : ''}" id="p-${esc(p.id)}"><div class="proj-n">/${num}</div><div>${head}</div><div>${body}</div></article>`;
     }
@@ -1552,6 +1553,32 @@
       }).join('');
   }).join('');
   document.querySelectorAll('.proj.cs').forEach(initCaseStudy);
+
+  /* "try it with your camera" (FYP): js/wave.js and MediaPipe load only on click.
+     No button where the browser has no camera API (or the page isn't https). */
+  let waveApi = null, waveLoading = null;
+  document.querySelectorAll('[data-wave]').forEach((btn) => {
+    if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return;
+    btn.hidden = false;
+    const art = btn.closest('.proj');
+    const panel = el('div', { class: 'wave', role: 'region', 'aria-label': 'Camera gesture demo', hidden: '' });
+    art.appendChild(panel);
+    btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', () => {
+      if (!panel.hidden) { waveApi && waveApi.close(); return; }
+      btn.disabled = true;
+      waveLoading = waveLoading || loadScript('js/wave.js');
+      waveLoading.then(() => {
+        if (!waveApi) waveApi = window.Wave.mount(panel, {
+          track, reduced,
+          onClose: () => { btn.setAttribute('aria-expanded', 'false'); btn.focus({ preventScroll: true }); }
+        });
+        panel.hidden = false;
+        btn.setAttribute('aria-expanded', 'true');
+        waveApi.start();
+      }).catch(() => { waveLoading = null; }).finally(() => { btn.disabled = false; });
+    });
+  });
 
   /* ------------------------------------------------------------ tools */
   const CATS = ['All', 'Network', 'Cloud', 'Systems', 'Security', 'FYP', 'Dev & data'];
@@ -1788,6 +1815,14 @@
     if (ios === 'show ip interface brief') return showIpIntBrief();
     if (ios === 'show version') return showVersion();
     if (low === 'fix' || low === 'fix my network' || low === 'challenge') { startFix(); return []; }
+    if (low === 'sign') {
+      let ok = false; try { ok = localStorage.getItem('wave-unlocked') === '1'; } catch (e) {}
+      if (!ok) return [{ err: 'sign: command not found' }];
+      return ['ILY: thumb, index and pinky up. You signed "I love you".', '',
+        'You found the hidden command. Thanks for signing back.',
+        'My FYP turns signs into text with its own trained model;',
+        { dim: 'the camera demo only borrowed MediaPipe\'s built-in gestures to say hi.' }];
+    }
     if (low === 'noc' || low === 'noc view') { setView('noc'); return [{ dim: 'Opening the NOC wall. Esc or "exit" brings you back.' }]; }
     if (low === 'tldr' || low === 'tl;dr' || low === 'recruiter') { setView('recruiter'); return [{ dim: 'One-page summary on. Press the tl;dr button again for the full site.' }]; }
     if ((low === 'resume' || low === 'cv' || low.endsWith('resume.pdf')) && !track('cv-download')) { /* counted, falls through */ }
