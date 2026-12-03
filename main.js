@@ -20,7 +20,7 @@
   /* Visitor stats (GoatCounter: no cookies, loaded async). Paste your GoatCounter
      code here, the part before .goatcounter.com, e.g. 'afif' for
      https://afif.goatcounter.com. Left empty, nothing loads and nothing is counted. */
-  const GOATCOUNTER = '';
+  const GOATCOUNTER = 'afifroslan';
   if (/^[a-z0-9-]+$/i.test(GOATCOUNTER)) {
     const gc = document.createElement('script');
     gc.async = true;
