@@ -1,0 +1,5 @@
+# original photos: only the resized copies in images/gallery/ are published
+photos/
+
+# python bytecode from tools/
+__pycache__/

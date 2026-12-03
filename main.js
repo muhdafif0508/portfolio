@@ -111,7 +111,10 @@
     { c: 'Dev & data', name: 'LightGBM + MetaTrader 5', brand: 'python', icon: 'wave', note: 'Gold (XAUUSD) price-move experiments' }
   ];
 
-  /* Lab diagrams: nodes/links tagged with the OSI layer they belong to. */
+  /* Lab diagrams: nodes/links tagged with the OSI layer they belong to.
+     Clicking a node opens its inspect panel, built from these fields only:
+       host: the prompt name (R1#), dev: what the box is, role: what it does in the lab.
+     role is left out where the lab text doesn't say, so nothing is guessed. */
   /* Each lab can show its scale. Add real numbers, e.g.
        stats: [['2', 'routers'], ['3', 'switches'], ['4', 'VLANs'], ['12', 'PRTG sensors']],
      Labs without stats simply don't show the row. */
@@ -120,6 +123,7 @@
       course: 'BCN3043',
       tag: ['PRTG', 'SNMP', 'Cisco IOS', 'Python'],
       title: 'Network monitoring with FCAPS',
+      id: 'lab-prtg',
       body: 'Monitored a Cisco router and switch setup in PRTG using SNMP and custom Python sensors. Paramiko scripts back up device configs over SSH, and ACLs control the traffic. The report is organised around the FCAPS model.',
       layers: [
         { name: 'L3', d: 'CONTROL_ACCESS and WEBOUT ACLs on the Cisco router.' },
@@ -127,12 +131,12 @@
       ],
       diagram: {
         nodes: [
-          { id: 'prtg', x: 50, y: 44, icon: 'gauge', label: 'PRTG', layer: 'L7' },
-          { id: 'r1', x: 190, y: 44, icon: 'router', label: 'R1 · ACLs', layer: 'L3' },
-          { id: 'wan', x: 330, y: 44, icon: 'cloud', label: 'WAN', layer: 'L3' },
-          { id: 'py', x: 50, y: 150, icon: 'code', label: 'Paramiko', layer: 'L7' },
-          { id: 'sw', x: 190, y: 150, icon: 'switch', label: 'SW1', layer: 'both' },
-          { id: 'lan', x: 330, y: 150, icon: 'pc', label: 'LAN hosts', layer: 'L3' }
+          { id: 'prtg', x: 50, y: 44, icon: 'gauge', label: 'PRTG', layer: 'L7', host: 'PRTG', dev: 'PRTG Network Monitor', role: 'SNMP polling into custom sensors' },
+          { id: 'r1', x: 190, y: 44, icon: 'router', label: 'R1 · ACLs', layer: 'L3', host: 'R1', dev: 'Cisco router', role: 'ACLs CONTROL_ACCESS and WEBOUT' },
+          { id: 'wan', x: 330, y: 44, icon: 'cloud', label: 'WAN', layer: 'L3', host: 'WAN', dev: 'WAN' },
+          { id: 'py', x: 50, y: 150, icon: 'code', label: 'Paramiko', layer: 'L7', host: 'PARAMIKO', dev: 'Python scripts (Paramiko)', role: 'SSH config backups of the devices' },
+          { id: 'sw', x: 190, y: 150, icon: 'switch', label: 'SW1', layer: 'both', host: 'SW1', dev: 'Cisco switch' },
+          { id: 'lan', x: 330, y: 150, icon: 'pc', label: 'LAN hosts', layer: 'L3', host: 'LAN', dev: 'LAN hosts' }
         ],
         links: [
           { a: 'prtg', b: 'r1', layer: 'L7', dash: true, label: 'SNMP' },
@@ -147,6 +151,7 @@
     {
       tag: ['Windows Server 2022', 'Hyper-V', 'RRAS'],
       title: 'Domain services from scratch',
+      id: 'lab-winserver',
       body: 'Built a full Windows Server 2022 domain in Hyper-V: AD DS, DNS, DHCP, IIS web hosting, DFS file shares, and remote access through RRAS with an L2TP/IPSec VPN. The domain and IP scheme are based on my matric number.',
       layers: [
         { name: 'L3', d: 'DHCP scopes, routing and L2TP/IPSec VPN through RRAS.' },
@@ -155,12 +160,12 @@
       diagram: {
         frame: { x: 4, y: 6, w: 286, h: 178, label: 'Hyper-V host' },
         nodes: [
-          { id: 'dc', x: 50, y: 46, icon: 'server', label: 'DC01 AD·DNS', layer: 'L7' },
-          { id: 'iis', x: 145, y: 46, icon: 'code', label: 'IIS', layer: 'L7' },
-          { id: 'dfs', x: 240, y: 46, icon: 'database', label: 'DFS', layer: 'L7' },
-          { id: 'dhcp', x: 50, y: 136, icon: 'signal', label: 'DHCP', layer: 'L3' },
-          { id: 'rras', x: 145, y: 136, icon: 'router', label: 'RRAS', layer: 'L3' },
-          { id: 'vpn', x: 336, y: 136, icon: 'lock', label: 'VPN client', layer: 'L3' }
+          { id: 'dc', x: 50, y: 46, icon: 'server', label: 'DC01 AD·DNS', layer: 'L7', host: 'DC01', dev: 'Windows Server 2022 (Hyper-V VM)', role: 'AD DS and DNS' },
+          { id: 'iis', x: 145, y: 46, icon: 'code', label: 'IIS', layer: 'L7', host: 'IIS', dev: 'IIS', role: 'web hosting' },
+          { id: 'dfs', x: 240, y: 46, icon: 'database', label: 'DFS', layer: 'L7', host: 'DFS', dev: 'DFS', role: 'file shares' },
+          { id: 'dhcp', x: 50, y: 136, icon: 'signal', label: 'DHCP', layer: 'L3', host: 'DHCP', dev: 'DHCP', role: 'DHCP scopes' },
+          { id: 'rras', x: 145, y: 136, icon: 'router', label: 'RRAS', layer: 'L3', host: 'RRAS', dev: 'RRAS', role: 'routing and remote access, L2TP/IPSec VPN' },
+          { id: 'vpn', x: 336, y: 136, icon: 'lock', label: 'VPN client', layer: 'L3', host: 'VPN-CLIENT', dev: 'VPN client', role: 'remote access over L2TP/IPSec through RRAS' }
         ],
         links: [
           { a: 'dc', b: 'iis', layer: 'L7' },
@@ -176,6 +181,7 @@
       course: 'BCN3043',
       tag: ['Linux', 'Squid', 'OpenVPN'],
       title: 'Proxy and VPN server',
+      id: 'lab-squid-vpn',
       body: 'A Linux server with a Squid proxy to filter web access, plus an OpenVPN server so remote clients reach the internal network securely. Group assignment; I did the technical setup.',
       layers: [
         { name: 'L3', d: 'OpenVPN tunnel so remote clients reach the internal network.' },
@@ -183,10 +189,10 @@
       ],
       diagram: {
         nodes: [
-          { id: 'cli', x: 50, y: 98, icon: 'pc', label: 'Remote', layer: 'L3' },
-          { id: 'srv', x: 190, y: 98, icon: 'terminal', label: 'Linux srv', layer: 'both' },
-          { id: 'sq', x: 330, y: 38, icon: 'filter', label: 'Squid', layer: 'L7' },
-          { id: 'web', x: 330, y: 158, icon: 'topology', label: 'Internal LAN', layer: 'L3' }
+          { id: 'cli', x: 50, y: 98, icon: 'pc', label: 'Remote', layer: 'L3', host: 'REMOTE', dev: 'Remote client', role: 'reaches the internal network through the OpenVPN tunnel' },
+          { id: 'srv', x: 190, y: 98, icon: 'terminal', label: 'Linux srv', layer: 'both', host: 'SRV', dev: 'Linux server', role: 'Squid proxy and OpenVPN server' },
+          { id: 'sq', x: 330, y: 38, icon: 'filter', label: 'Squid', layer: 'L7', host: 'SQUID', dev: 'Squid proxy', role: 'filtered web access, HTTP on :3128' },
+          { id: 'web', x: 330, y: 158, icon: 'topology', label: 'Internal LAN', layer: 'L3', host: 'LAN', dev: 'Internal LAN' }
         ],
         links: [
           { a: 'cli', b: 'srv', layer: 'L3', dash: true, label: 'OpenVPN' },
@@ -197,48 +203,67 @@
     }
   ];
 
-  /* group: the subheading a project sits under (in this order). status: shows an amber pill. */
+  /* Real command output / config text for a lab device, shown under its inspect
+     panel. Only text copied from my own lab reports goes here (never retyped
+     from screenshots), with keys, passwords and certificates removed.
+     Each listed node needs a file at labs/<lab-id>/<node-id>.txt, e.g.
+       'lab-squid-vpn': ['sq', 'srv'],
+     Nodes that aren't listed just show the inspect info. */
+  const LAB_OUTPUT = {};
+
+  /* group: the subheading a project sits under (in this order). status: shows an amber pill.
+     id: the photo folder name. Put pictures in photos/<id>/ and run tools/build-gallery.py (see README). */
   const PROJECT_GROUPS = ['Final year project', 'Networking', 'Coursework', 'Personal', 'Competitions'];
   const PROJECTS = [
-    { group: 'Final year project', context: 'Final year project', title: 'Sign Language Recognition and Interpretation System', body: 'Reads hand gestures from a camera in real time and turns them into text. MediaPipe tracks the hand, and a TensorFlow/Keras dense neural network classifies each sign. Phones can act as the camera or as remote screens through Firebase and MQTT.', stack: 'Python, OpenCV, MediaPipe, TensorFlow/Keras, Firebase, MQTT', status: 'in progress', feature: true },
+    { id: 'fyp', group: 'Final year project', context: 'Final year project', title: 'Sign Language Recognition and Interpretation System', body: 'Reads hand gestures from a camera in real time and turns them into text. MediaPipe tracks the hand, and a TensorFlow/Keras dense neural network classifies each sign. Phones can act as the camera or as remote screens through Firebase and MQTT.', stack: 'Python, OpenCV, MediaPipe, TensorFlow/Keras, Firebase, MQTT', status: 'in progress', feature: true },
 
-    { group: 'Networking', context: 'BCN3063 · Distributed & Parallel Computing, group', title: 'OPNET network simulation', body: 'Simulating network performance in OPNET as a group project.', stack: 'OPNET', status: 'in progress' },
+    { id: 'opnet', group: 'Networking', context: 'BCN3063 · Distributed & Parallel Computing, group', title: 'OPNET network simulation', body: 'Simulating network performance in OPNET as a group project.', stack: 'OPNET', status: 'in progress' },
 
-    { group: 'Coursework', context: 'BCS2243 · group', title: 'MyFKLab', body: 'A Laravel web system for managing labs and hardware at the Faculty of Computing. We are presenting the proposal and ERD.', stack: 'Laravel, ERD', status: 'in progress' },
-    { group: 'Coursework', context: 'BCS2313', title: 'Customer churn prediction', body: 'A neural network written from scratch in NumPy, no ML libraries, predicting which bank customers will leave. It reached about 86% accuracy, but the imbalanced data made churners hard to catch.', stack: 'Python, NumPy' },
-    { group: 'Coursework', context: 'Coursework · survey data', title: 'Student mental health dashboard', body: 'A Google Looker Studio dashboard built from a survey of 40 students, tracking mental health trends. Written up in IEEE format and linked to SDG 3.', stack: 'Looker Studio, IEEE report, SDG 3' },
+    { id: 'myfklab', group: 'Coursework', context: 'BCS2243 · group', title: 'MyFKLab', body: 'A Laravel web system for managing labs and hardware at the Faculty of Computing. We are presenting the proposal and ERD.', stack: 'Laravel, ERD', status: 'in progress' },
+    { id: 'churn', group: 'Coursework', context: 'BCS2313', title: 'Customer churn prediction', body: 'A neural network written from scratch in NumPy, no ML libraries, predicting which bank customers will leave. It reached about 86% accuracy, but the imbalanced data made churners hard to catch.', stack: 'Python, NumPy' },
+    { id: 'mental-health', group: 'Coursework', context: 'Coursework · survey data', title: 'Student mental health dashboard', body: 'A Google Looker Studio dashboard built from a survey of 40 students, tracking mental health trends. Written up in IEEE format and linked to SDG 3.', stack: 'Looker Studio, IEEE report, SDG 3' },
 
-    { group: 'Personal', context: 'Security tooling', title: 'CTF writeup search', body: 'Search over CTF writeups that combines keyword matching (TF-IDF) with meaning-based search (sentence-transformers). Built to study reverse engineering techniques faster.', stack: 'Python, TF-IDF, sentence-transformers' },
-    { group: 'Personal', context: 'CTF', title: 'Kali Linux CTF lab', body: 'A Kali VM set up from scratch with tools for web, crypto, forensics and reversing, and Burp Suite proxied through Firefox. Used during HackNyx 2026.', stack: 'Kali, Burp Suite, Volatility, Ghidra' },
-    { group: 'Personal', context: 'Concept design', title: 'GridMind', body: 'A platform concept where AI agents trade energy within community microgrids, using LLMs, digital twins and graph neural networks, mapped to Huawei cloud and IoT services. Design only.', stack: 'LLMs, GNNs, digital twins, Huawei ModelArts and IoTDA' },
-    { group: 'Personal', context: 'Exploration', title: 'Forex trading bot', body: 'Explored a Python bot for MetaTrader 5 that uses LightGBM to predict gold (XAUUSD) price moves.', stack: 'Python, LightGBM, MetaTrader 5' },
+    { id: 'ctf-search', group: 'Personal', context: 'Security tooling', title: 'CTF writeup search', body: 'Search over CTF writeups that combines keyword matching (TF-IDF) with meaning-based search (sentence-transformers). Built to study reverse engineering techniques faster.', stack: 'Python, TF-IDF, sentence-transformers' },
+    { id: 'kali-lab', group: 'Personal', context: 'CTF', title: 'Kali Linux CTF lab', body: 'A Kali VM set up from scratch with tools for web, crypto, forensics and reversing, and Burp Suite proxied through Firefox. Used during HackNyx 2026.', stack: 'Kali, Burp Suite, Volatility, Ghidra' },
+    { id: 'gridmind', group: 'Personal', context: 'Concept design', title: 'GridMind', body: 'A platform concept where AI agents trade energy within community microgrids, using LLMs, digital twins and graph neural networks, mapped to Huawei cloud and IoT services. Design only.', stack: 'LLMs, GNNs, digital twins, Huawei ModelArts and IoTDA' },
+    { id: 'forex-bot', group: 'Personal', context: 'Exploration', title: 'Forex trading bot', body: 'Explored a Python bot for MetaTrader 5 that uses LightGBM to predict gold (XAUUSD) price moves.', stack: 'Python, LightGBM, MetaTrader 5' },
 
-    { group: 'Competitions', context: 'Huawei · Network Track', title: 'Huawei ICT Competition 2026–2027', body: 'Passed the preliminary exam and reached the national stage of the Network Track.', stack: 'National stage' },
-    { group: 'Competitions', context: 'Huawei · team', title: 'Huawei Sales Elite Challenge Malaysia 2026', body: 'A sales pitch and business case. 1st runner-up in B2B pitching Huawei Digital Power/FusionSolar, 2nd runner-up in B2C with a go-to-market plan for wearables.', stack: '1st runner-up B2B · 2nd runner-up B2C' },
-    { group: 'Competitions', context: 'GMi CYSEC · 24-hour Jeopardy CTF', title: 'HackNyx 2026 CTF', body: 'Worked on memory and disk forensics, SQL injection, binary reversing and audio decoding challenges.', stack: 'Forensics, SQL injection, reversing, audio' }
+    { id: 'huawei-ict', group: 'Competitions', context: 'Huawei · Network Track', title: 'Huawei ICT Competition 2026–2027', body: 'Passed the preliminary exam and reached the national stage of the Network Track.', stack: 'National stage' },
+    { id: 'huawei-sales-elite', group: 'Competitions', context: 'Huawei · team', title: 'Huawei Sales Elite Challenge Malaysia 2026', body: 'A sales pitch and business case. 1st runner-up in B2B pitching Huawei Digital Power/FusionSolar, 2nd runner-up in B2C with a go-to-market plan for wearables.', stack: '1st runner-up B2B · 2nd runner-up B2C' },
+    { id: 'hacknyx', group: 'Competitions', context: 'GMi CYSEC · 24-hour Jeopardy CTF', title: 'HackNyx 2026 CTF', body: 'Worked on memory and disk forensics, SQL injection, binary reversing and audio decoding challenges.', stack: 'Forensics, SQL injection, reversing, audio' }
   ];
 
   const JOURNEY = [
-    { hop: '1', when: '2021 to 2023', title: 'Matriculation', body: 'My route into the CS degree.' },
-    { hop: '2', when: '2023 to now', title: 'BCS (Hons) Networking & Computer Systems, UMPSA', body: 'JPA PIDN scholar, graduating 2027.' },
-    { hop: '3', when: '2023 to now', title: 'Kor SUKSIS, commissioned Inspector', body: 'Finished the three-year training, Exco Kerohanian. 2nd place, SMART SUKSIS Malaysia (video/creative).' },
-    { hop: '4', when: 'Dec 2025', title: 'Natura Scientia Camp, Indonesia', body: 'Mobility programme at Universitas Negeri Semarang with IoT and serious game workshops.' },
+    { hop: '1', when: '2021 to 2023', id: 'matriculation', title: 'Matriculation', body: 'My route into the CS degree.' },
+    { hop: '2', when: '2023 to now', id: 'umpsa', title: 'BCS (Hons) Networking & Computer Systems, UMPSA', body: 'JPA PIDN scholar, graduating 2027.' },
+    { hop: '3', when: '2023 to now', id: 'suksis', title: 'Kor SUKSIS, commissioned Inspector', body: 'Finished the three-year training, Exco Kerohanian. 2nd place, SMART SUKSIS Malaysia (video/creative).' },
+    { hop: '4', when: 'Dec 2025', id: 'natura-scientia', title: 'Natura Scientia Camp, Indonesia', body: 'Mobility programme at Universitas Negeri Semarang with IoT and serious game workshops.' },
     { hop: '5', when: 'Jun 2026', title: 'HackNyx 2026 CTF', body: '24-hour Jeopardy CTF by GMi CYSEC: memory and disk forensics, SQL injection, binary reversing, audio decoding.' },
     { hop: '6', when: '2026', title: 'Huawei Sales Elite Challenge Malaysia 2026', body: 'Team competition: 1st runner-up in the B2B track (Digital Power/FusionSolar) and 2nd runner-up in B2C (wearables go-to-market).' },
     { hop: '7', when: '2026 to 2027', title: 'Huawei ICT Competition, Network Track', body: 'Passed the preliminary exam, through to the national stage.' },
     // TODO: replace with the company name once the internship is confirmed.
-    { hop: '8', when: 'Feb 2027', title: 'Internship, destination pending', body: 'Network engineering role, Selangor or Penang. Still resolving.', final: true }
+    { hop: '8', when: 'Feb 2027', id: 'internship', title: 'Internship, destination pending', body: 'Network engineering role, Selangor or Penang. Still resolving.', final: true }
   ];
 
+  /* credly: badge URL (adds a "verify" link). badge: small image, e.g. images/certs/ccna.webp. Both optional. */
   const CERTS = [
-    'Nov 2026  AWS Cloud Practitioner Essentials (course)',
-    'Oct 2026  Cisco CyberOps Associate',
-    'Oct 2026  Google Cloud Engineering badge',
-    'Jul 2026  Cisco Ethical Hacker'
+    { name: 'AWS Cloud Practitioner Essentials', note: 'course', date: 'Nov 2026', iso: '2026-11', credly: '', badge: '' },
+    { name: 'Cisco CyberOps Associate', date: 'Oct 2026', iso: '2026-10', credly: '', badge: '' },
+    { name: 'Google Cloud Engineering badge', date: 'Oct 2026', iso: '2026-10', credly: '', badge: '' },
+    { name: 'Cisco Ethical Hacker', date: 'Jul 2026', iso: '2026-07', credly: '', badge: '' }
+  ];
+
+  /* placings only; the Huawei ICT national stage is a result, not an award */
+  const AWARDS = [
+    { title: 'Huawei Sales Elite Challenge Malaysia 2026', result: '1st runner-up, B2B track' },
+    { title: 'Huawei Sales Elite Challenge Malaysia 2026', result: '2nd runner-up, B2C track' },
+    { title: 'SMART SUKSIS Malaysia', result: '2nd place, video/creative' }
   ];
 
   /* ------------------------------------------------------------ theme */
   const root = document.documentElement;
+  const flipZone = $('#flipZone');
+  let flipped = false; // set by the "link down" moment
   const themeBtn = $('#themeBtn');
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   function setTheme(t, save = true) {
@@ -249,6 +274,7 @@
     const tm = document.getElementById('themeBtnMobile');
     if (tm) tm.textContent = dark ? 'Switch to light theme' : 'Switch to dark theme';
     metaTheme.setAttribute('content', dark ? '#0A0E0D' : '#EFF2EC');
+    if (flipped) flipZone.setAttribute('data-theme', dark ? 'light' : 'dark');
     if (save) try { localStorage.setItem('theme', t); } catch (e) {}
   }
   const isDark = () => root.getAttribute('data-theme') !== 'light';
@@ -282,6 +308,50 @@
     const t = a.querySelector('.mail-text');
     if (t) t.innerHTML = esc(EMAIL).replace('@', '<wbr>@');
   });
+  /* ------------------------------------------------------------ contact session card */
+  (function contactCard() {
+    const copyBtn = $('#ctCopy'), ack = $('#ctAck'), ackText = $('#ctAckText'), state = $('#ctState');
+    if (!ack) return;
+    // live Malaysia time, so a recruiter abroad knows when a reply is likely
+    const tEl = $('#ctTime');
+    const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kuala_Lumpur', hour: '2-digit', minute: '2-digit', hour12: false });
+    const tick = () => { tEl.textContent = fmt.format(new Date()) + ' MYT (UTC+8)'; };
+    tick(); setInterval(tick, 30000);
+    // countdown to the internship window
+    const days = Math.ceil((Date.UTC(2027, 1, 1) - Date.now()) / 864e5);
+    if (days > 0) $('#ctDays').textContent = ' · in ' + days + ' day' + (days === 1 ? '' : 's');
+    // any way of reaching out completes the handshake
+    const done = (how) => {
+      if (ack.classList.contains('done')) return;
+      ack.classList.add('done');
+      ackText.textContent = how;
+      state.textContent = 'established';
+      state.classList.add('up');
+    };
+    const sec = $('#contact');
+    sec.addEventListener('click', (e) => {
+      const a = e.target.closest('a');
+      if (!a) return;
+      if (a.hasAttribute('data-mail')) done('email opened');
+      else if (/\.pdf$/.test(a.getAttribute('href'))) done('CV downloaded');
+      else if (a.href.includes('linkedin')) done('via LinkedIn');
+      else if (a.href.includes('github')) done('via GitHub');
+    });
+    if (navigator.clipboard && copyBtn) {
+      copyBtn.hidden = false;
+      copyBtn.setAttribute('aria-label', 'Copy email address');
+      let t;
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(EMAIL).then(() => {
+          copyBtn.textContent = 'copied';
+          copyBtn.classList.add('ok');
+          done('address copied');
+          clearTimeout(t);
+          t = setTimeout(() => { copyBtn.textContent = 'copy'; copyBtn.classList.remove('ok'); }, 1800);
+        }).catch(() => {});
+      });
+    }
+  })();
   // CV downloads are counted if GoatCounter is installed
   document.addEventListener('click', (e) => { if (e.target.closest('a[href$=".pdf"]')) track('cv-download'); });
 
@@ -300,129 +370,62 @@
   document.addEventListener('click', (e) => { if (!headerEl.contains(e.target)) setMenu(false); });
   matchMedia('(min-width: 861px)').addEventListener('change', (m) => { if (m.matches) setMenu(false); });
 
-  /* ------------------------------------------------------------ music player
-     Add a track: drop the mp3 in /songs and add a line below.
-     Never autoplays; audio loads only when a track is played. */
-  const SONGS = [
-    { file: 'songs/Lovesong.mp3', title: 'Lovesong', artist: '' },
-    { file: 'songs/Macklemore & Ryan Lewis - Thrift Shop _ Lyrics.mp3', title: 'Thrift Shop', artist: 'Macklemore & Ryan Lewis' }
-  ];
-  const player = (() => {
-    const box = $('#music'), btn = $('#musicBtn'), panel = $('#musicPanel');
-    const titleEl = $('#mpTitle'), artistEl = $('#mpArtist'), stateEl = $('#mpState');
-    const seek = $('#mpSeek'), curEl = $('#mpCur'), durEl = $('#mpDur'), playBtn = $('#mpPlay'), list = $('#mpList');
-    const audio = new Audio();
-    audio.preload = 'none';
-    let idx = -1, seeking = false;
-    const fmt = (s) => (isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '0:00');
-
-    list.innerHTML = SONGS.map((s, i) =>
-      `<li><button type="button" data-i="${i}"><span class="n">${String(i + 1).padStart(2, '0')}</span>` +
-      `<span class="t">${esc(s.title)}${s.artist ? `<span class="a">${esc(s.artist)}</span>` : ''}</span></button></li>`).join('');
-
-    function paint() {
-      const playing = !audio.paused && !audio.ended;
-      box.classList.toggle('playing', playing);
-      playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
-      stateEl.textContent = idx < 0 ? 'idle' : playing ? 'streaming' : 'paused';
-      btn.title = playing ? 'Now playing: ' + SONGS[idx].title : 'Play music';
-      btn.setAttribute('aria-label', idx < 0 ? 'Music player' : `Music player: ${SONGS[idx].title}${playing ? ', playing' : ', paused'}`);
-      list.querySelectorAll('button').forEach((b) => {
-        if (+b.dataset.i === idx) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
-      });
-    }
-    function load(i) {
-      idx = (i + SONGS.length) % SONGS.length;
-      const s = SONGS[idx];
-      audio.src = encodeURI(s.file);
-      titleEl.textContent = s.title;
-      artistEl.textContent = s.artist || ' ';
-      seek.value = 0; curEl.textContent = '0:00'; durEl.textContent = '0:00';
-      if ('mediaSession' in navigator) {
-        navigator.mediaSession.metadata = new MediaMetadata({
-          title: s.title, artist: s.artist || 'afif.fm', album: 'afif.roslan',
-          artwork: [{ src: 'images/icon-512.png', sizes: '512x512', type: 'image/png' }]
-        });
-      }
-    }
-    const play = (i) => {
-      if (i != null && i !== idx) load(i); else if (idx < 0) load(0);
-      return audio.play().then(paint).catch(() => { stateEl.textContent = 'tap play'; });
-    };
-    const pause = () => { audio.pause(); paint(); };
-    const toggle = () => (audio.paused ? play() : pause());
-    const next = () => play(idx + 1);
-    const prev = () => (audio.currentTime > 3 ? (audio.currentTime = 0) : play(idx - 1));
-
-    audio.addEventListener('play', paint);
-    audio.addEventListener('pause', paint);
-    audio.addEventListener('ended', next);
-    audio.addEventListener('loadedmetadata', () => { durEl.textContent = fmt(audio.duration); });
-    audio.addEventListener('timeupdate', () => {
-      if (seeking || !audio.duration) return;
-      seek.value = Math.round(audio.currentTime / audio.duration * 1000);
-      curEl.textContent = fmt(audio.currentTime);
-    });
-    audio.addEventListener('error', () => { if (idx >= 0) stateEl.textContent = 'file not found'; box.classList.remove('playing'); });
-    seek.addEventListener('input', () => {
-      seeking = true;
-      if (audio.duration) curEl.textContent = fmt(seek.value / 1000 * audio.duration);
-    });
-    seek.addEventListener('change', () => {
-      if (audio.duration) audio.currentTime = seek.value / 1000 * audio.duration;
-      seeking = false;
-    });
-
-    playBtn.addEventListener('click', toggle);
-    $('#mpNext').addEventListener('click', next);
-    $('#mpPrev').addEventListener('click', prev);
-    list.addEventListener('click', (e) => {
-      const b = e.target.closest('button[data-i]');
-      if (b) (+b.dataset.i === idx ? toggle() : play(+b.dataset.i));
-    });
-
-    const setOpen = (open) => { panel.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
-    btn.addEventListener('click', () => setOpen(panel.hidden));
-    document.addEventListener('click', (e) => { if (!box.contains(e.target)) setOpen(false); });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !panel.hidden) { setOpen(false); btn.focus(); }
-    });
-
-    if ('mediaSession' in navigator) {
-      const ms = navigator.mediaSession;
-      ms.setActionHandler('play', () => play());
-      ms.setActionHandler('pause', pause);
-      ms.setActionHandler('nexttrack', next);
-      ms.setActionHandler('previoustrack', prev);
-    }
-    paint();
-    return { play, pause, next, toggle, current: () => (idx < 0 ? null : SONGS[idx]), playing: () => !audio.paused };
-  })();
-
   /* ------------------------------------------------------------ hero highlight plays when seen */
   const heroSec = $('#top');
   new IntersectionObserver(([e], o) => {
     if (e.isIntersecting) { heroSec.classList.add('in'); o.disconnect(); }
   }, { threshold: 0.35 }).observe(heroSec);
 
-  /* ------------------------------------------------------------ header + hop rail */
+  /* ------------------------------------------------------------ scroll engine
+     One passive listener and at most one rAF per frame. Page positions are
+     cached on resize, so a frame is arithmetic plus transform writes.
+     Drives: header edge, hop rail packet (traceroute), phone progress line,
+     kinetic words, nav mascot, and the hop 07 arrival. Native scroll is untouched. */
   const header = $('#siteHeader');
   const rail = $('#hopRail');
+  const railPkt = $('#railPkt');
   const railLinks = [...rail.querySelectorAll('a')];
   const navLinks = [...document.querySelectorAll('.nav a')];
   const sections = [...document.querySelectorAll('[data-section]')];
   const contactSec = $('#contact');
-  function onScroll() {
-    header.classList.toggle('scrolled', scrollY > 8);
-    rail.classList.add('on'); // intro is hop 00, so the rail is useful from the first screen
-    const cr = contactSec.getBoundingClientRect();
-    rail.classList.toggle('on-signal', cr.top < innerHeight / 2 && cr.bottom > innerHeight / 2);
-    const mid = innerHeight * 0.4;
-    let cur = -1;
-    sections.forEach((s, i) => { if (s.getBoundingClientRect().top < mid) cur = i; });
+  const scrollProg = $('#scrollProg');
+  const mainNav = $('#mainNav');
+  const navPkt = $('#navPkt');
+  const flipSheet = $('#flipSheet');
+  const wideMq = matchMedia('(min-width: 1400px)');
+  const kinetics = [...document.querySelectorAll('.kinetic')].map((k) => ({ el: k, track: k.firstElementChild, dir: +k.dataset.dir || 1, top: 0, h: 0, on: false }));
+  const pageTop = (n) => n.getBoundingClientRect().top + scrollY;
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  let starts = [], dots = [], maxScroll = 1, zone = [0, 0], contactBox = [0, 0];
+  let cur = -1, reached = -1, arrived = false, railTheme = '', ticking = false;
+
+  function measurePage() {
+    const vh = innerHeight;
+    maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+    // a section is current once its top passes 40% of the viewport, or the page can't scroll further
+    let prev = -Infinity;
+    starts = sections.map((s) => (prev = Math.max(prev, Math.min(pageTop(s) - vh * 0.4, maxScroll - 1))));
+    const rr = rail.getBoundingClientRect();
+    dots = railLinks.map((a) => { const b = a.getBoundingClientRect(); return b.top + b.height / 2 - rr.top; });
+    zone = [pageTop(flipZone), pageTop(flipZone) + flipZone.offsetHeight];
+    contactBox = [pageTop(contactSec), pageTop(contactSec) + contactSec.offsetHeight];
+    kinetics.forEach((k) => { k.top = pageTop(k.el); k.h = k.el.offsetHeight; });
+    placeNavPkt();
+  }
+
+  function placeNavPkt() {
+    const a = navLinks.find((x) => x.getAttribute('aria-current') === 'true' && x.offsetParent) ||
+      navLinks.find((x) => x.offsetParent);
+    if (!a) return;
+    const nb = mainNav.getBoundingClientRect(), ab = a.getBoundingClientRect();
+    navPkt.style.transform = `translateX(${(ab.left - nb.left + ab.width / 2 - 4).toFixed(1)}px)`;
+    navPkt.classList.toggle('on', a.getAttribute('aria-current') === 'true');
+  }
+
+  function paintHops() {
     railLinks.forEach((a, i) => {
       a.classList.toggle('current', i === cur);
-      a.classList.toggle('passed', i < cur);
+      a.classList.toggle('lit', i <= reached); // stays lit once the packet has passed, like a traceroute
       if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
     const curId = cur >= 0 ? sections[cur].id : null;
@@ -430,41 +433,156 @@
       if (curId && a.getAttribute('href') === '#' + curId) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
+    placeNavPkt();
+    if (cur === sections.length - 1 && !arrived) {
+      arrived = true; // packet reached hop 07: one pulse on the contact block
+      contactSec.classList.add('arrived');
+    }
   }
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+
+  function scrollFrame() {
+    ticking = false;
+    const y = scrollY, vh = innerHeight;
+    header.classList.toggle('scrolled', y > 8);
+
+    let c2 = -1;
+    for (let i = 0; i < starts.length; i++) if (y >= starts[i]) c2 = i;
+    if (c2 !== cur) { cur = c2; reached = Math.max(reached, cur); paintHops(); }
+
+    // rail inks: dark over the lime block, the zone's theme inside the flipped zone
+    const mid = y + vh / 2;
+    rail.classList.toggle('on-signal', mid > contactBox[0] && mid < contactBox[1]);
+    const rt = flipped && mid > zone[0] && mid < zone[1] ? flipZone.getAttribute('data-theme') : '';
+    if (rt !== railTheme) { railTheme = rt; if (rt) rail.setAttribute('data-theme', rt); else rail.removeAttribute('data-theme'); }
+
+    if (wideMq.matches) {
+      if (!reduced && dots.length) {
+        let py;
+        if (cur < 0) py = dots[0];
+        else if (cur >= dots.length - 1) py = dots[dots.length - 1];
+        else py = dots[cur] + (dots[cur + 1] - dots[cur]) * clamp01((y - starts[cur]) / ((starts[cur + 1] - starts[cur]) || 1));
+        railPkt.style.transform = `translateY(${py.toFixed(1)}px)`;
+      }
+    } else {
+      scrollProg.style.transform = `scaleX(${clamp01(y / maxScroll).toFixed(4)})`;
+    }
+
+    // flip sheet: 94% wide when it appears (top at ~75% of the screen), full width by ~15%
+    const zt = zone[0] - y;
+    if (!reduced && zt > -vh && zt < vh * 1.2) {
+      const p = clamp01((vh * 0.75 - zt) / (vh * 0.6));
+      flipSheet.style.transform = `scaleX(${(0.94 + 0.06 * p).toFixed(4)})`;
+    }
+
+    if (!reduced) {
+      kinetics.forEach((k) => {
+        if (!k.on) return;
+        const off = (k.top + k.h / 2) - (y + vh / 2);
+        k.track.style.transform = `translate3d(${(off * 0.4 * k.dir).toFixed(1)}px, 0, 0)`;
+      });
+    }
+  }
+  const requestFrame = () => { if (!ticking) { ticking = true; requestAnimationFrame(scrollFrame); } };
+  addEventListener('scroll', requestFrame, { passive: true });
+  const remeasure = () => { measurePage(); requestFrame(); };
+  addEventListener('resize', remeasure);
+  wideMq.addEventListener('change', remeasure);
+  new ResizeObserver(remeasure).observe(document.body); // images, fonts, filters change the page height
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
+  const kinObs = new IntersectionObserver((es) => es.forEach((e) => {
+    const k = kinetics.find((x) => x.el === e.target);
+    if (k) { k.on = e.isIntersecting; if (k.on) requestFrame(); }
+  }), { rootMargin: '25% 0px' });
+  kinetics.forEach((k) => kinObs.observe(k.el));
+  rail.classList.add('on');
+  measurePage();
+  scrollFrame();
+
+  // the nav mascot blinks when a node is pinged or a console command runs
+  function blinkPkt() {
+    if (reduced) return;
+    navPkt.classList.remove('blink'); void navPkt.offsetWidth; navPkt.classList.add('blink');
+  }
+
+  /* ------------------------------------------------------------ link down / up
+     Once per visit, when the console scrolls in: two dim flickers, a Cisco-style
+     interface log, and the console-to-journey stretch flips to the other theme.
+     About 0.9 s in total. Reduced motion: no flicker, the flip still happens. */
+  const flapLog = $('#flapLog');
+  const flapFlash = $('#flapFlash');
+  let flapSeen = false;
+  try { flapSeen = sessionStorage.getItem('linkflap') === '1'; } catch (e) {}
+  function applyFlip() {
+    flipped = true;
+    flipZone.setAttribute('data-theme', isDark() ? 'light' : 'dark');
+    flipZone.classList.add('flipped');
+    railTheme = '__'; // force the rail to re-check its ink
+    requestFrame();
+  }
+  if (flapSeen) { applyFlip(); flapLog.classList.add('down', 'up'); }
+  else {
+    new IntersectionObserver(([e], o) => {
+      if (!e.isIntersecting) return;
+      o.disconnect();
+      try { sessionStorage.setItem('linkflap', '1'); } catch (err) {}
+      // if a nav jump landed here, wait for the curtain to lift first
+      const play = () => { if (routing) return setTimeout(play, 120); linkDown(); };
+      play();
+    }, { rootMargin: '0px 0px -30% 0px' }).observe(flipZone);
+  }
+  function linkDown() {
+    flapLog.classList.add('down');
+    if (!reduced) {
+      flapFlash.classList.add('go');
+      flapFlash.addEventListener('animationend', () => flapFlash.classList.remove('go'), { once: true });
+    }
+    setTimeout(applyFlip, reduced ? 0 : 300);
+    setTimeout(() => flapLog.classList.add('up'), reduced ? 0 : 640);
+  }
 
   /* ------------------------------------------------------------ route transition
-     In-page links send a packet along the header edge while the page scrolls,
-     then the destination's "hop" label flashes on arrival. */
-  const routeBar = $('#routeBar');
-  const routeLabel = routeBar.querySelector('.route-label');
-  let routeAnim = 0;
-  function route(target, moveFocus = true) {
-    const hop = target.querySelector('.hop');
-    const name = target.id === 'top' || target.id === 'intro' ? '~' : '/' + target.id;
-    const behavior = reduced ? 'auto' : 'smooth';
-    target.scrollIntoView({ behavior, block: 'start' });
+     In-page links route through a curtain instead of a long smooth scroll,
+     then the destination's heading plays its entrance as the curtain lifts. */
+  /* A curtain (the terminal colour) rises, the page jumps instantly behind it,
+     then it lifts off the target while the target's heading plays its entrance.
+     About 0.65 s instead of a long smooth scroll through every section.
+     Reduced motion: plain instant jump. */
+  const curtain = $('#curtain');
+  const cuCmd = $('#cuCmd'), cuName = $('#cuName'), cuHops = $('#cuHops');
+  let routing = false;
+  function jumpTo(target, moveFocus) {
+    root.style.scrollBehavior = 'auto';
+    target.scrollIntoView({ block: 'start' });
+    root.style.scrollBehavior = '';
     if (moveFocus) {
       if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
       target.focus({ preventScroll: true });
     }
-    if (reduced) return;
-    routeLabel.textContent = `routing → ${name}`;
-    cancelAnimationFrame(routeAnim);
-    const t0 = performance.now(), dur = 700;
-    const step = (now) => {
-      const k = Math.min(1, (now - t0) / dur);
-      const e = 1 - Math.pow(1 - k, 3);
-      routeBar.style.setProperty('--rp', e.toFixed(4));
-      routeBar.style.setProperty('--ro', k < 0.85 ? 1 : ((1 - k) / 0.15).toFixed(3));
-      if (k < 1) routeAnim = requestAnimationFrame(step);
-      else {
-        routeBar.style.setProperty('--ro', 0);
-        if (hop) { hop.classList.remove('arrived'); void hop.offsetWidth; hop.classList.add('arrived'); }
-      }
-    };
-    routeAnim = requestAnimationFrame(step);
+  }
+  function route(target, moveFocus = true) {
+    if (reduced || routing) { jumpTo(target, moveFocus); replay(target); return; }
+    const home = target.id === 'top' || target.id === 'intro';
+    const to = sections.indexOf(target);
+    const from = Math.max(cur, 0);
+    // the hops the packet passes on the way, like a traceroute
+    let path = [];
+    if (to >= 0) {
+      const step = to >= from ? 1 : -1;
+      for (let i = from; ; i += step) { path.push(i); if (i === to) break; }
+    }
+    const label = (i) => railLinks[i].querySelector('.hr-n').textContent + ' ' + railLinks[i].querySelector('.hr-l').textContent;
+    cuCmd.textContent = '$ traceroute afif.local' + (home ? '' : '/' + target.id);
+    cuName.textContent = home ? '~ home' : (target.id === 'work' ? 'projects' : target.id === 'stack' ? 'tools' : target.id);
+    cuHops.innerHTML = path.map((i, k) => `<span${k === path.length - 1 ? ' class="dst"' : ''} style="--k:${k}">${esc(label(i))}</span>`).join('');
+    routing = true;
+    curtain.classList.remove('leave');
+    curtain.classList.add('show');
+    setTimeout(() => {
+      jumpTo(target, moveFocus);
+      replay(target, true);
+      curtain.classList.add('leave');
+      setTimeout(() => { curtain.classList.remove('show', 'leave'); routing = false; }, 460);
+    }, 300);
   }
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
@@ -473,7 +591,7 @@
     const target = id && document.getElementById(id);
     if (!target) return;
     e.preventDefault();
-    history.pushState(null, '', '#' + id);
+    window.history.pushState(null, '', '#' + id);
     route(target);
   });
 
@@ -917,6 +1035,7 @@
     linksSvg.querySelectorAll('line').forEach((l) => l.classList.toggle('on', l.dataset.id === id));
     if (fromUser) {
       seq++;
+      blinkPkt();
       if (!reduced) {
         spawn(id, true, true);
         setTimeout(() => spawn(id, true, true), 110);
@@ -946,7 +1065,7 @@
     const target = document.querySelector(n.href);
     if (!target) return;
     // let the ping animation start first; keep focus in the prompt for the next command
-    setTimeout(() => { route(target, false); history.replaceState(null, '', n.href); }, reduced ? 0 : 260);
+    setTimeout(() => { route(target, false); window.history.replaceState(null, '', n.href); }, reduced ? 0 : 260);
   }
 
   topoCli.addEventListener('submit', (e) => {
@@ -962,7 +1081,7 @@
       const arg = m[1].trim().replace(/^(\.\/|~\/|\/)+/, '').replace(/\/+$/, '');
       if (!arg || arg === '~' || arg === '..' || arg === '/') {
         window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
-        history.replaceState(null, '', '#top');
+        window.history.replaceState(null, '', '#top');
         return say([{ c: 'dim', t: `$ ${safe}` }, { t: 'already at ~ (top of page)' }]);
       }
       const n = NODES.find((x) => x.id === arg) || NODES.filter((x) => x.id.startsWith(arg)).length === 1 && NODES.find((x) => x.id.startsWith(arg));
@@ -989,8 +1108,9 @@
   });
 
   /* ------------------------------------------------------------ labs */
+  const DG = { W: 380, H: 190, NW: 80, NH: 40 };   // diagram viewBox and node size, shared with the lab photo links
   function diagramSVG(dg) {
-    const W = 380, H = 190, NW = 80, NH = 40;
+    const { W, H, NW, NH } = DG;
     const byId = Object.fromEntries(dg.nodes.map((n) => [n.id, n]));
     let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-hidden="true">`;
     if (dg.frame) {
@@ -1008,7 +1128,7 @@
       s += `</g>`;
     });
     dg.nodes.forEach((n) => {
-      s += `<g class="dg-el dg-node" data-layer="${n.layer}" transform="translate(${n.x - NW / 2} ${n.y - NH / 2})">` +
+      s += `<g class="dg-el dg-node" data-id="${n.id}" data-layer="${n.layer}" transform="translate(${n.x - NW / 2} ${n.y - NH / 2})">` +
         `<rect width="${NW}" height="${NH}" rx="6"/>` +
         `<g class="ico">${icon(n.icon, 16, `x="${NW / 2 - 8}" y="5"`)}</g>` +
         `<text x="${NW / 2}" y="${NH - 6}" text-anchor="middle">${n.label}</text></g>`;
@@ -1016,11 +1136,358 @@
     return s + '</svg>';
   }
 
+  /* photos: listed in images/gallery.js, which tools/build-gallery.py writes from
+     photos/<id>/. Only files that exist are listed, so nothing 404s. */
+  const GAL = window.GALLERY || {};
+  const VIEWERS = new WeakMap();   // lab panels and project case studies, so the lightbox can sync them on close
+  const imgAttrs = (it, sizes, lazy) => {
+    const src = it.thumb
+      ? `src="${esc(it.thumb)}" srcset="${esc(it.thumb)} ${it.tw}w, ${esc(it.src)} ${it.w}w" sizes="${sizes}"`
+      : `src="${esc(it.src)}"`;
+    // photos you haven't reached yet get their file names later, so they don't download early
+    return lazy ? src.replace(/\b(src|srcset)=/g, 'data-$1=') : src;
+  };
+  const posStyle = (it) => it.pos && /^\d{1,3}% \d{1,3}%$/.test(it.pos) ? ` style="object-position: ${it.pos}"` : '';
+  function gallery(id, title, kind) {
+    const items = id && GAL[id];
+    if (!items || !items.length) return '';
+    const n = items.length;
+    const altOf = (it, i) => it.cap || `${title}, photo ${i + 1} of ${n}`;
+    if (kind === 'strip') {
+      return `<div class="gal gal-strip n${Math.min(n, 5)}">` + items.slice(0, 5).map((it, i) =>
+        `<button type="button" class="shot" data-gal="${esc(id)}" data-i="${i}" data-title="${esc(title)}" aria-label="Open photo ${i + 1} of ${n}: ${esc(altOf(it, i))}">` +
+        `<img ${imgAttrs(it, '104px')}${posStyle(it)} alt="${esc(altOf(it, i))}" width="${it.w}" height="${it.h}" loading="lazy" decoding="async"></button>`
+      ).join('') + '</div>';
+    }
+    return '';   // labs and projects build their own photo frames (labPanel, caseStudy)
+  }
+
+  /* shared photo controller for the lab photo layer and the project case
+     studies: which shot is current, lazy loading, the crossfade classes,
+     arrow keys, swipe, and handing over to / back from the lightbox. Each
+     caller only supplies what to update around the photo (onShow). */
+  const hydrate = (el) => {
+    if (!el) return;
+    (el.tagName === 'IMG' ? [el] : el.querySelectorAll('img')).forEach((im) => {
+      if (!im.dataset.src) return;
+      if (im.dataset.srcset) im.srcset = im.dataset.srcset;
+      im.src = im.dataset.src;
+      im.removeAttribute('data-src'); im.removeAttribute('data-srcset');
+    });
+  };
+  const STEP_KEYS = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+  function photoNav(o) {
+    const { root, items, frame, shots } = o, n = items.length;
+    let cur = 0;
+    function show(k) {
+      k = ((k % n) + n) % n;
+      hydrate(shots[k]); hydrate(shots[(k + 1) % n]);        // this one and the next
+      shots[cur].classList.remove('on'); shots[cur].setAttribute('aria-hidden', 'true');
+      shots[k].classList.add('on'); shots[k].removeAttribute('aria-hidden');
+      cur = k;
+      frame.dataset.i = k;
+      frame.setAttribute('aria-label', `Open photo ${k + 1} of ${n} full size`);
+      if (o.onShow) o.onShow(k, items[k]);
+    }
+    const keys = o.keys || STEP_KEYS;
+    (o.keyEls || []).forEach((el) => el.addEventListener('keydown', (e) => {
+      const d = keys[e.key];
+      if (!d || n < 2) return;
+      e.preventDefault();
+      show(cur + d);
+      if (o.onKey) o.onKey(e);
+    }));
+    if (o.swipeEl) {
+      let sx = null, sy = 0, swiped = false;
+      o.swipeEl.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } });
+      o.swipeEl.addEventListener('pointerup', (e) => {
+        if (sx == null) return;
+        const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+        if (Math.abs(dx) < 40 || Math.abs(dy) > Math.abs(dx)) return;
+        swiped = true; setTimeout(() => { swiped = false; }, 400);
+        if (o.onSwipe && o.onSwipe(dx)) return;               // caller handled it
+        if (n > 1) show(cur + (dx < 0 ? 1 : -1));
+      });
+      // the tap that ends a swipe shouldn't also open the lightbox
+      o.swipeEl.addEventListener('click', (e) => { if (swiped) { e.stopPropagation(); e.preventDefault(); swiped = false; } }, true);
+    }
+    VIEWERS.set(root, { jump: show });                       // the lightbox lands back on the last shot
+    return { show, get cur() { return cur; } };
+  }
+
+  /* lab panel: the topology diagram, with the lab's photos on a second layer
+     behind it. Built from data for every lab: no photos means exactly the old
+     panel (no toggle, no peek, no links). Photos linked to a node with
+     "| node <id>" in captions.txt make that node a button into the photos. */
+  function labPanel(lab, i) {
+    const items = GAL[lab.id] || [];
+    const n = items.length, t = esc(lab.title), id = esc(lab.id);
+    const { W, H, NW, NH } = DG;
+    const pct = (v, of) => (v / of * 100).toFixed(3) + '%';
+    // every node is a button laid over the drawn node: it opens the inspect panel
+    const nodeBtns = lab.diagram.nodes.map((nd) => {
+      const ph = items.some((it) => it.node === nd.id);
+      return `<button type="button" class="ld-node${ph ? ' has-photo' : ''}" data-node="${esc(nd.id)}" aria-pressed="false" ` +
+        `aria-label="Inspect ${esc(nd.label)}${ph ? ', has photos' : ''}" ` +
+        `style="left:${pct(nd.x - NW / 2, W)}; top:${pct(nd.y - NH / 2, H)}; width:${pct(NW, W)}; height:${pct(NH, H)}"></button>`;
+    }).join('');
+    const insp = `<div class="insp mono" hidden role="region" aria-label="Device inspector for ${t}">` +
+      `<div class="insp-head"><span class="insp-cmd" aria-live="polite"></span>` +
+      `<button type="button" class="insp-x" aria-label="Close inspector">esc &times;</button></div>` +
+      `<dl class="insp-info"></dl>` +
+      `<div class="insp-acts"></div>` +
+      `<div class="insp-out" hidden><div class="insp-out-head"><span class="insp-file"></span>` +
+      `<button type="button" class="insp-copy">copy</button></div><pre class="insp-text"></pre></div>` +
+      `</div>`;
+    const head = `lab-0${i + 1}.topology`;
+    if (!n) {
+      return `<div class="lab-diagram" data-lab="${id}"><div class="lab-diagram-head"><span>${head}</span><span class="lab-layer-label"></span></div>` +
+        `<div class="dg-wrap">${diagramSVG(lab.diagram)}${nodeBtns}</div>${insp}</div>`;
+    }
+    const altOf = (it, k) => it.cap || `${lab.title}, photo ${k + 1} of ${n}`;
+    return `<div class="lab-diagram ld" data-lab="${id}" data-gal="${id}" data-view="topo">` +
+      `<div class="lab-diagram-head">` +
+      `<span class="ld-label"><span class="ld-l-topo">lab-0${i + 1}<span class="ld-ext">.topology</span> · <span class="lab-layer-label" data-short="1"></span></span>` +
+      `<span class="ld-l-photo" aria-live="polite"></span></span>` +
+      `<span class="ld-seg" role="group" aria-label="Panel view for ${t}">` +
+      `<button type="button" class="ld-tab" data-go="topo" aria-pressed="true">topology</button>` +
+      `<button type="button" class="ld-tab" data-go="photos" aria-pressed="false">photos (${n})</button></span>` +
+      `</div>` +
+      `<div class="ld-viewport"><div class="ld-track">` +
+      `<div class="ld-pane ld-topo"><div class="dg-wrap">${diagramSVG(lab.diagram)}${nodeBtns}</div></div>` +
+      `<div class="ld-pane ld-photos" inert>` +
+      `<button type="button" class="ld-frame pv-open" data-gal="${id}" data-i="0" data-title="${t}" aria-label="Open photo 1 of ${n} full size">` +
+      items.map((it, k) => `<img class="${k ? '' : 'on'}" ${imgAttrs(it, '(max-width: 860px) 92vw, 560px', k > 0)}${posStyle(it)} alt="${esc(altOf(it, k))}" width="${it.w}" height="${it.h}" loading="lazy" decoding="async"${k ? ' aria-hidden="true"' : ''}>`).join('') +
+      `</button>` +
+      `<div class="ld-bar"><button type="button" class="ld-back mono">&larr; topology</button>` +
+      (n > 1 ? `<span class="ld-nav"><button type="button" class="ld-step" data-d="-1" aria-label="Previous photo">&lsaquo;</button>` +
+        `<span class="ld-dots">` + items.map((_, k) => `<button type="button" class="ld-dot" data-k="${k}" aria-label="Photo ${k + 1} of ${n}" aria-pressed="${k ? 'false' : 'true'}"></button>`).join('') + `</span>` +
+        `<button type="button" class="ld-step" data-d="1" aria-label="Next photo">&rsaquo;</button></span>` : '') +
+      `</div><p class="ld-cap mono"></p>` +
+      `</div></div>` +
+      `<button type="button" class="ld-peek" tabindex="-1" aria-hidden="true" title="Photos"></button>` +
+      `</div>${insp}</div>`;
+  }
+  function initLabPanel(panel, lab) {
+    const items = GAL[lab.id] || [], n = items.length;
+    const topo = panel.querySelector('.ld-topo'), photos = panel.querySelector('.ld-photos');
+    const tabs = [...panel.querySelectorAll('.ld-tab')];
+    const frame = panel.querySelector('.ld-frame');
+    const dots = [...panel.querySelectorAll('.ld-dot')];
+    const cap = panel.querySelector('.ld-cap'), label = panel.querySelector('.ld-l-photo');
+    const nodeLabel = Object.fromEntries(lab.diagram.nodes.map((nd) => [nd.id, nd.label]));
+    const svgNode = (id) => panel.querySelector(`.dg-node[data-id="${id}"]`);
+    let view = 'topo';
+    const nav = photoNav({
+      root: panel, items, frame, shots: [...frame.querySelectorAll('img')],
+      keyEls: [photos], keys: { ArrowRight: 1, ArrowLeft: -1 },
+      swipeEl: panel.querySelector('.ld-viewport'),
+      // on the diagram, a left swipe opens the photos instead of stepping
+      onSwipe: (dx) => { if (view !== 'topo') return false; if (dx < 0) setView('photos', frame); return true; },
+      onShow: (k, it) => {
+        dots.forEach((d, j) => d.setAttribute('aria-pressed', String(j === k)));
+        cap.textContent = it.cap || '';
+        label.textContent = `photo ${k + 1}/${n}` + (it.node ? ` · ${nodeLabel[it.node]}` : '');
+        // the node this photo belongs to stays marked in the diagram
+        panel.querySelectorAll('.dg-node.photo-on').forEach((g) => g.classList.remove('photo-on'));
+        if (it.node) svgNode(it.node)?.classList.add('photo-on');
+      }
+    });
+    function setView(v, focusEl) {
+      view = v;
+      panel.dataset.view = v;
+      topo.inert = v !== 'topo';
+      photos.inert = v !== 'photos';
+      tabs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.go === v)));
+      if (focusEl) focusEl.focus({ preventScroll: true });
+    }
+    function backToTopo() {
+      const node = items[nav.cur].node;
+      const nd = node && panel.querySelector(`.ld-node[data-node="${node}"]`);
+      setView('topo', nd || tabs[0]);
+      if (nd && !reduced) {                       // a single ring on the node you came from
+        nd.classList.remove('ping'); nd.offsetWidth; nd.classList.add('ping');
+      }
+    }
+    tabs.forEach((b) => b.addEventListener('click', () => {
+      if (b.dataset.go === view) return;
+      if (b.dataset.go === 'photos') setView('photos', frame); else backToTopo();
+    }));
+    panel.querySelector('.ld-peek').addEventListener('click', () => setView('photos', frame));
+    panel.querySelector('.ld-back').addEventListener('click', backToTopo);
+    panel.querySelectorAll('.ld-step').forEach((b) => b.addEventListener('click', () => nav.show(nav.cur + +b.dataset.d)));
+    dots.forEach((d) => d.addEventListener('click', () => nav.show(+d.dataset.k)));
+    nav.show(0);
+    panel.querySelectorAll('.dg-node.photo-on').forEach((g) => g.classList.remove('photo-on'));  // nothing marked until you look
+    // the inspector's "view photo" button lands here
+    return {
+      photosOf: (id) => items.filter((it) => it.node === id).length,
+      openNode: (id) => { nav.show(items.findIndex((it) => it.node === id)); setView('photos', frame); blinkPkt(); },
+      onView: (fn) => tabs.forEach((b) => b.addEventListener('click', () => fn(view)))
+    };
+  }
+
+  /* device inspector: click a node to get a small "show role" readout built
+     from the lab data, plus real output from my reports where it exists. */
+  function initInspector(diagram, lab, photoApi) {
+    const box = diagram.querySelector('.insp');
+    const cmd = box.querySelector('.insp-cmd'), info = box.querySelector('.insp-info');
+    const acts = box.querySelector('.insp-acts'), out = box.querySelector('.insp-out');
+    const file = box.querySelector('.insp-file'), text = box.querySelector('.insp-text'), copyBtn = box.querySelector('.insp-copy');
+    const btns = [...diagram.querySelectorAll('.ld-node')];
+    const byId = Object.fromEntries(lab.diagram.nodes.map((nd) => [nd.id, nd]));
+    const svgNode = (id) => diagram.querySelector(`.dg-node[data-id="${id}"]`);
+    let cur = null, typing = 0;
+    const LAYER = { L3: 'L3', L7: 'L7', both: 'L3 + L7' };
+    function close(focus) {
+      if (!cur) return;
+      const b = btns.find((x) => x.dataset.node === cur);
+      b.setAttribute('aria-pressed', 'false');
+      svgNode(cur)?.classList.remove('sel');
+      cancelAnimationFrame(typing);
+      box.hidden = true; box.classList.remove('on');
+      cur = null;
+      if (focus) b.focus({ preventScroll: true });
+    }
+    function open(id) {
+      if (cur === id) { close(true); return; }
+      close(false);
+      cur = id;
+      const nd = byId[id];
+      btns.find((x) => x.dataset.node === id).setAttribute('aria-pressed', 'true');
+      svgNode(id)?.classList.add('sel');
+      cmd.textContent = `${nd.host || nd.label}#show role`;
+      // only fields the lab data has; no role means device + lab only
+      const rows = [['device', nd.dev || nd.label]];
+      if (nd.role) rows.push(['role', nd.role], ['layer', LAYER[nd.layer] || nd.layer]);
+      rows.push(['lab', lab.title + (lab.course ? ` (${lab.course})` : '')]);
+      info.innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+      acts.innerHTML = '';
+      const nPh = photoApi ? photoApi.photosOf(id) : 0;
+      if (nPh) acts.appendChild(el('button', { type: 'button', class: 'insp-go', onclick: () => { close(false); photoApi.openNode(id); } },
+        `view photo${nPh > 1 ? 's' : ''} (${nPh}) &rarr;`));
+      out.hidden = true;
+      box.hidden = false;
+      void box.offsetWidth; box.classList.add('on');
+      blinkPkt();
+      if ((LAB_OUTPUT[lab.id] || []).includes(id)) loadOutput(id);
+    }
+    function loadOutput(id) {
+      const path = `labs/${lab.id}/${id}.txt`;
+      fetch(path).then((r) => (r.ok ? r.text() : Promise.reject(r.status))).then((t) => {
+        if (cur !== id) return;
+        file.textContent = path.split('/').pop();
+        out.hidden = false;
+        if (reduced) { text.textContent = t; return; }
+        // typed in quickly: about 0.6s whatever the length
+        const step = Math.max(8, Math.ceil(t.length / 36)); let k = 0;
+        text.textContent = '';
+        const tick = () => { k += step; text.textContent = t.slice(0, k); if (k < t.length && cur === id) typing = requestAnimationFrame(tick); };
+        typing = requestAnimationFrame(tick);
+        copyBtn.onclick = () => navigator.clipboard?.writeText(t).then(() => {
+          copyBtn.textContent = 'copied'; setTimeout(() => { copyBtn.textContent = 'copy'; }, 1500);
+        }).catch(() => {});
+      }).catch(() => {});   // no file (or opened from disk): the inspect info is enough
+    }
+    btns.forEach((b) => {
+      const id = b.dataset.node, g = svgNode(id);
+      b.addEventListener('click', () => open(id));
+      b.addEventListener('pointerenter', () => g?.classList.add('hot'));
+      b.addEventListener('pointerleave', () => g?.classList.remove('hot'));
+      b.addEventListener('focus', () => g?.classList.add('hot'));
+      b.addEventListener('blur', () => g?.classList.remove('hot'));
+    });
+    box.querySelector('.insp-x').addEventListener('click', () => close(true));
+    diagram.addEventListener('keydown', (e) => { if (e.key === 'Escape' && cur) { e.stopPropagation(); close(true); } });
+    if (photoApi) photoApi.onView((v) => { if (v !== 'topo') close(false); });
+  }
+
+  /* project case study: text and a numbered "shots" list on the left, one
+     16:10 frame on the right. The captions drive the image: pick a line and
+     the frame changes. Projects without photos keep the plain layout. */
+  const SHOTS_SHOWN = 5;
+  const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ').slice(0, 3).join('-');
+  const shotFile = (id, it, k) => `${id}/${String(k + 1).padStart(2, '0')}${it.cap ? '-' + slug(it.cap) : ''}.webp`;
+  function caseStudy(p, num) {
+    const items = GAL[p.id] || [], n = items.length;
+    const pad = (k) => String(k).padStart(2, '0');
+    const head = `<span class="proj-ctx">${esc(p.context)}${p.status ? ` <span class="wip">${esc(p.status)}</span>` : ''}</span><h3>${esc(p.title)}</h3>`;
+    const body = `<p>${esc(p.body)}</p><div class="stack">${esc(p.stack)}</div>`;
+    if (!n) {
+      return `<article class="proj${p.feature ? ' feature' : ''}"><div class="proj-n">/${num}</div><div>${head}</div><div>${body}</div></article>`;
+    }
+    const id = esc(p.id), t = esc(p.title);
+    const altOf = (it, k) => it.cap || `${p.title}, photo ${k + 1} of ${n}`;
+    const more = n - SHOTS_SHOWN;
+    return `<article class="proj cs${p.feature ? ' feature' : ''}" data-gal="${id}">` +
+      `<div class="proj-n">/${num}</div>` +
+      `<div class="cs-head">${head}</div>` +
+      `<div class="cs-body">${body}</div>` +
+      `<div class="cs-shots"><p class="cs-label mono">shots</p>` +
+      `<ol class="cs-list mono" aria-label="${t} photos">` +
+      items.map((it, k) =>
+        `<li${k >= SHOTS_SHOWN ? ' class="cs-extra" hidden' : ''}><button type="button" class="cs-line" data-k="${k}"${k ? '' : ' aria-current="true"'}>` +
+        `<span class="cs-no">${pad(k + 1)}</span><span class="cs-t">${esc(altOf(it, k))}</span></button></li>`).join('') +
+      (more > 0 ? `<li class="cs-more-li"><button type="button" class="cs-more" aria-expanded="false">+${more} more</button></li>` : '') +
+      `</ol></div>` +
+      `<figure class="cs-media">` +
+      `<div class="cs-bar mono"><span class="cs-dots" aria-hidden="true"><i></i><i></i><i></i></span>` +
+      `<span class="cs-file">${esc(shotFile(p.id, items[0], 0))}</span>` +
+      `<span class="cs-count">${pad(1)}/${pad(n)}</span><span class="cs-exp" aria-hidden="true">&#10530; expand</span></div>` +
+      `<button type="button" class="cs-frame pv-open" data-gal="${id}" data-i="0" data-title="${t}" aria-label="Open photo 1 of ${n} full size">` +
+      items.map((it, k) => {
+        const lazy = k > 0;
+        // blurred fill from the small tile copy; the sharp image picks its size from srcset
+        const fill = `<img class="cs-fill" ${(lazy ? 'data-' : '')}src="${esc(it.thumb || it.src)}" alt="" aria-hidden="true" decoding="async">`;
+        const main = `<img class="cs-img" ${imgAttrs(it, '(max-width: 860px) 94vw, 640px', lazy)} alt="${esc(altOf(it, k))}" width="${it.w}" height="${it.h}" decoding="async">`;
+        return `<span class="cs-shot${k ? '' : ' on'}"${k ? ' aria-hidden="true"' : ''}>${fill}${main}</span>`;
+      }).join('') +
+      `</button>` +
+      `<figcaption class="sr-only" aria-live="polite">${esc(items[0].cap || '')}</figcaption>` +
+      `</figure>` +
+      `<p class="cs-capm" aria-hidden="true">${esc(items[0].cap || '')}</p>` +
+      `</article>`;
+  }
+  function initCaseStudy(art) {
+    const items = GAL[art.dataset.gal] || [], n = items.length;
+    const pad = (k) => String(k).padStart(2, '0');
+    const list = art.querySelector('.cs-list'), lines = [...art.querySelectorAll('.cs-line')];
+    const moreBtn = art.querySelector('.cs-more');
+    const frame = art.querySelector('.cs-frame');
+    const file = art.querySelector('.cs-file'), count = art.querySelector('.cs-count');
+    const live = art.querySelector('.cs-media figcaption'), capm = art.querySelector('.cs-capm');
+    const expand = () => {
+      if (!moreBtn) return;
+      art.querySelectorAll('.cs-extra').forEach((li) => { li.hidden = false; });
+      moreBtn.parentElement.remove();
+    };
+    const nav = photoNav({
+      root: art, items, frame, shots: [...frame.querySelectorAll('.cs-shot')],
+      keyEls: [list, frame], swipeEl: frame,
+      onShow: (k, it) => {
+        if (k >= SHOTS_SHOWN) expand();
+        lines.forEach((b, j) => { if (j === k) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+        file.textContent = shotFile(art.dataset.gal, it, k);
+        count.textContent = `${pad(k + 1)}/${pad(n)}`;
+        live.textContent = capm.textContent = it.cap || '';
+        // phones: keep the active chip in view inside its row (never scrolls the page)
+        if (list.scrollWidth > list.clientWidth) {
+          const b = lines[k];
+          list.scrollTo({ left: b.offsetLeft - (list.clientWidth - b.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' });
+        }
+      },
+      // arrow keys inside the list move focus along with the shot
+      onKey: (e) => { if (list.contains(e.target)) lines[nav.cur].focus({ preventScroll: true }); }
+    });
+    lines.forEach((b) => b.addEventListener('click', () => nav.show(+b.dataset.k)));
+    moreBtn?.addEventListener('click', () => { const next = art.querySelector('.cs-extra .cs-line'); expand(); next?.focus({ preventScroll: true }); });
+  }
+
   const labsList = $('#labsList');
   LABS.forEach((lab, i) => {
     const art = el('article', { class: 'lab' });
     art.innerHTML =
-      `<div class="lab-diagram"><div class="lab-diagram-head"><span>lab-0${i + 1}.topology</span><span class="lab-layer-label"></span></div>${diagramSVG(lab.diagram)}</div>` +
+      labPanel(lab, i) +
       `<div class="lab-body">` +
       `<span class="lab-num">LAB 0${i + 1}${lab.course ? ` · ${esc(lab.course)}` : ''}</span>` +
       `<h3>${esc(lab.title)}</h3><p>${esc(lab.body)}</p>` +
@@ -1028,7 +1495,7 @@
       `<div class="layer-tabs" role="group" aria-label="OSI layer for ${esc(lab.title)}"></div>` +
       `<div class="layer-out" aria-live="polite"></div>` +
       `<div class="tagline">${lab.tag.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>` +
-      `<span class="soon">write-up and configs: coming soon</span>` +
+      `<span class="soon">click a device to inspect it</span>` +
       `</div>`;
     const tabs = art.querySelector('.layer-tabs');
     const out = art.querySelector('.layer-out');
@@ -1044,7 +1511,7 @@
       const ly = lab.layers[k];
       btns.forEach((b, j) => b.setAttribute('aria-pressed', j === k ? 'true' : 'false'));
       out.innerHTML = `<b>${ly.name}</b>${esc(ly.d)}`;
-      lbl.textContent = 'showing ' + ly.name;
+      lbl.textContent = (lbl.dataset.short ? '' : 'showing ') + ly.name;
       els.forEach((e) => {
         const on = e.dataset.layer === ly.name || e.dataset.layer === 'both';
         e.classList.toggle('lit', on);
@@ -1052,6 +1519,8 @@
       });
     }
     pick(0);
+    const panel = art.querySelector('.ld');
+    initInspector(art.querySelector('.lab-diagram'), lab, panel ? initLabPanel(panel, lab) : null);
     labsList.appendChild(art);
   });
 
@@ -1064,13 +1533,10 @@
     return `<p class="proj-group mono"><span>${esc(g.toLowerCase())}</span><span>${items.length}</span></p>` +
       items.map((p) => {
         projN++;
-        return `<article class="proj${p.feature ? ' feature' : ''}">` +
-          `<div class="proj-n">/${String(projN).padStart(2, '0')}</div>` +
-          `<div><span class="proj-ctx">${esc(p.context)}${p.status ? ` <span class="wip">${esc(p.status)}</span>` : ''}</span><h3>${esc(p.title)}</h3></div>` +
-          `<div><p>${esc(p.body)}</p><div class="stack">${esc(p.stack)}</div></div>` +
-          `</article>`;
+        return caseStudy(p, String(projN).padStart(2, '0'));
       }).join('');
   }).join('');
+  document.querySelectorAll('.proj.cs').forEach(initCaseStudy);
 
   /* ------------------------------------------------------------ tools */
   const CATS = ['All', 'Network', 'Cloud', 'Systems', 'Security', 'FYP', 'Dev & data'];
@@ -1096,12 +1562,19 @@
     return `<span class="tool-ico brand${cls}" style="--brand:#${hex}">${brandIcon(t.brand, 22)}</span>`;
   }
 
+  // hover accent: the tool's brand colour, or the site accent when the brand is near black/white or missing
+  function popColor(t) {
+    if (!t.brand || !BRAND[t.brand]) return 'var(--signal-ink)';
+    const hex = BRAND[t.brand][0], L = lum(hex);
+    return L < 0.06 || L > 0.5 ? 'var(--signal-ink)' : '#' + hex;
+  }
+
   function renderTools(c) {
     cat = c;
     chips.forEach((b, i) => b.setAttribute('aria-pressed', CATS[i] === c ? 'true' : 'false'));
     const list = c === 'All' ? TOOLS : TOOLS.filter((t) => t.c === c);
     toolsList.innerHTML = list.map((t, i) =>
-      `<li class="tool" style="animation-delay:${Math.min(i, 12) * 18}ms">` +
+      `<li class="tool" style="animation-delay:${Math.min(i, 12) * 18}ms;--pop:${popColor(t)}">` +
       toolIco(t) +
       `<span><span class="tool-name">${esc(t.name)}</span><span class="tool-note">${esc(t.note)}</span><span class="tool-cat">${t.c.toLowerCase()}</span></span>` +
       `</li>`).join('');
@@ -1162,15 +1635,121 @@
   /* ------------------------------------------------------------ console */
   const termBody = $('#termBody');
   const cli = $('#cli');
-  const history = [];
+  const cmdHist = [];
   let hIdx = 0;
-  const COMMANDS = ['help', 'whoami', 'labs', 'projects', 'awards', 'tools', 'certs', 'journey', 'traceroute', 'ping', 'subnet', 'contact', 'theme', 'clear', 'sudo hire afif', 'resume', 'nmap afif.local', 'traceroute career', 'ssh recruiter@afif.local', 'songs', 'play', 'pause', 'next'];
+  const COMMANDS = ['help', 'whoami', 'labs', 'projects', 'awards', 'tools', 'certs', 'journey', 'traceroute', 'ping', 'subnet', 'contact', 'theme', 'clear', 'sudo hire afif', 'resume', 'nmap afif.local', 'traceroute career', 'ssh recruiter@afif.local',
+    'show running-config afif', 'show ip interface brief', 'show version', 'fix my network'];
   const CV_URL = 'files/Afif-Roslan-CV.pdf';
+  const cliPrompt = $('#cliPrompt');
+  let mode = null;   // a console mode (the fix-my-network sim) takes over input while it runs
 
   function print(text, cls) {
     termBody.appendChild(el('div', cls ? { class: cls } : {}, esc(text)));
-    while (termBody.children.length > 80) termBody.firstChild.remove();
+    while (termBody.children.length > 120) termBody.firstChild.remove();
     termBody.scrollTop = termBody.scrollHeight;
+  }
+  function printNode(node) {
+    termBody.appendChild(node);
+    termBody.scrollTop = termBody.scrollHeight;
+  }
+
+  /* show running-config afif and friends: a Cisco-style view of the data on this
+     page. Built from the arrays above and PROFILE, nothing typed in twice. */
+  const PROFILE = {
+    name: 'Muhammad Afif bin Md Roslan',
+    cgpa: '3.34',                       // from Afif
+    start: 'Feb 2027',
+    where: 'Selangor first, Penang works too',
+    linkedin: 'linkedin.com/in/afif-roslan-8891bb380',
+    github: 'github.com/muhdafif0508'
+  };
+  const UNI = JOURNEY.find((j) => j.id === 'umpsa');
+  const runningConfig = () => [
+    '!',
+    '! afif-running-config.txt, generated from the data on this site',
+    '!',
+    'version 2027.02',
+    'hostname AFIF-ROSLAN',
+    '!',
+    `banner motd ^Open to a network internship from ${PROFILE.start}^`,
+    '!',
+    'clock timezone MYT 8 0',
+    `snmp-server location ${PROFILE.where}`,
+    `snmp-server contact ${EMAIL}`,
+    '!',
+    'interface Loopback0',
+    ` description ${PROFILE.name}`,
+    '!',
+    'interface GigabitEthernet0/1',
+    ` description ${UNI.title}, CGPA ${PROFILE.cgpa}, ${UNI.when}`,
+    ' no shutdown',
+    '!'
+  ].concat(LABS.flatMap((l, i) => [
+    `interface GigabitEthernet0/${i + 2}`,
+    ` description LAB-0${i + 1} ${l.title}${l.course ? ' (' + l.course + ')' : ''} [${l.tag.join(', ')}]`,
+    ' no shutdown',
+    '!'
+  ])).concat(
+    ['ip access-list standard CERTS'],
+    CERTS.map((c) => ` remark ${c.date} ${c.name}${c.note ? ' (' + c.note + ')' : ''}`),
+    ['!', 'ip access-list standard COMPETITIONS'],
+    AWARDS.map((a) => ` remark ${a.title}: ${a.result}`),
+    PROJECTS.filter((p) => p.id === 'huawei-ict').map((p) => ` remark ${p.title}, ${p.context.replace(/^Huawei · /, '')}: ${p.stack.toLowerCase()}`),
+    ['!',
+      `alias exec linkedin ${PROFILE.linkedin}`,
+      `alias exec github ${PROFILE.github}`,
+      `alias exec cv ${CV_URL}`,
+      '!',
+      'end']);
+  function configLink(text) {
+    const url = URL.createObjectURL(new Blob([text + '\n'], { type: 'text/plain' }));
+    const a = el('a', { href: url, download: 'afif-running-config.txt', class: 'term-dl' }, 'download afif-running-config.txt');
+    const row = el('div', { class: 'dim' }); row.appendChild(a);
+    return row;
+  }
+  // sections of the page as interfaces, all up/up
+  const showIpIntBrief = () => {
+    const secs = [...document.querySelectorAll('[data-section]')];
+    return ['Interface              IP-Address      OK? Method Status                Protocol']
+      .concat(secs.map((s, i) => {
+        const name = `Hop0${i}/${s.id === 'work' ? 'projects' : s.id === 'stack' ? 'tools' : s.id}`;
+        return name.padEnd(23, ' ') + `10.0.${i}.1`.padEnd(16, ' ') + 'YES manual up                    up';
+      }));
+  };
+  const showVersion = () => {
+    const up = new Date().getFullYear() - 2023;
+    return [
+      'AFIF-ROSLAN Software, Version 2027.02 (network intern edition)',
+      `ROM: ${JOURNEY[0].title}, ${JOURNEY[0].when}`,
+      `AFIF-ROSLAN uptime is ${up} year${up === 1 ? '' : 's'} (UMPSA, since 2023)`,
+      `System image file is "flash:${CV_URL.split('/').pop()}"`,
+      '',
+      `${UNI.title}, CGPA ${PROFILE.cgpa}`,
+      UNI.body,
+      `${LABS.length} lab interfaces, ${PROJECTS.length} projects, ${CERTS.length} certifications, ${AWARDS.length} awards`,
+      `Configuration register is 0x2027 (internship from ${PROFILE.start})`];
+  };
+
+  /* "fix my network": the simulator lives in js/fixnet.js and only loads when started */
+  let fixLoading = null;
+  function loadScript(src) {
+    return new Promise((res, rej) => {
+      const s = el('script', { src });
+      s.onload = res; s.onerror = rej;
+      document.head.appendChild(s);
+    });
+  }
+  function startFix() {
+    print('loading the simulated network...', 'dim');
+    fixLoading = fixLoading || loadScript('js/fixnet.js');
+    fixLoading.then(() => {
+      mode = window.FixNet.start({
+        host: $('#fixnet'), print, printNode, track, reduced, blink: blinkPkt,
+        setPrompt: (p) => { cliPrompt.textContent = p; },
+        focus: () => cli.focus({ preventScroll: true }),
+        exit: () => { mode = null; cliPrompt.textContent = '$'; print('Back to the normal console. Type help.', 'dim'); }
+      });
+    }).catch(() => { fixLoading = null; print('Could not load the simulator. Serve the folder over http (see README).', 'err'); });
   }
   function answer(raw) {
     const cmd = raw.trim();
@@ -1181,17 +1760,18 @@
       'whoami, labs, projects, awards, tools [network|cloud|systems|security|fyp|dev & data], certs, journey',
       'ping <labs|projects|tools|console|journey|contact>, subnet <ip/cidr>, contact, theme, clear',
       'resume, nmap afif.local, traceroute career, ssh recruiter@afif.local',
-      'songs, play [n], pause, next'];
-    if (low === 'songs' || low === 'music') return SONGS.map((s, i) => String(i + 1).padStart(2, '0') + '  ' + s.title + (s.artist ? '  · ' + s.artist : '')).concat([{ dim: 'play <number> to start one, or use the ♪ button in the header.' }]);
-    if (low === 'play' || /^play \d+$/.test(low)) {
-      const n = arg ? parseInt(arg, 10) - 1 : null;
-      if (n != null && (n < 0 || n >= SONGS.length)) return [{ err: 'play: no track ' + arg + '. Type songs.' }];
-      player.play(n);
-      const s = SONGS[n != null ? n : 0];
-      return ['▶ streaming ' + (player.current() || s).title];
+      'show running-config afif, show ip interface brief, show version, fix my network'];
+    // IOS-style abbreviations: sh run afif, sh ip int br, sh ver
+    const ios = low.replace(/^sh(o|ow)?\b/, 'show').replace(/\bint(e|er|erface)?\b/, 'interface').replace(/\bbr(i|ie|ief)?\b/, 'brief')
+      .replace(/\brun(ning(-config)?)?\b/, 'running-config').replace(/\bver(s|si|sio|sion)?\b/, 'version').replace(/\s+/g, ' ');
+    if (ios === 'show running-config afif' || ios === 'show running-config') {
+      const lines = runningConfig();
+      const text = lines.join('\n');
+      return ['Building configuration...', '', `Current configuration : ${new Blob([text]).size} bytes`].concat(lines, [{ node: configLink(text) }]);
     }
-    if (low === 'pause') { player.pause(); return ['❚❚ paused']; }
-    if (low === 'next') { player.next(); return ['⏭ next track']; }
+    if (ios === 'show ip interface brief') return showIpIntBrief();
+    if (ios === 'show version') return showVersion();
+    if (low === 'fix' || low === 'fix my network' || low === 'challenge') { startFix(); return []; }
     if ((low === 'resume' || low === 'cv' || low.endsWith('resume.pdf')) && !track('cv-download')) { /* counted, falls through */ }
     if (low === 'resume' || low === 'cv' || low === 'get resume.pdf' || low === 'wget resume.pdf' || low === 'curl -o resume.pdf') {
       const a = el('a', { href: CV_URL, download: '' });
@@ -1237,11 +1817,9 @@
       if (!list.length) return [{ err: 'No category "' + arg + '". Try network, cloud, systems, security, fyp or dev & data.' }];
       return list.map((x) => x.name.padEnd(22, ' ') + x.note);
     }
-    if (low === 'awards') return [
-      'Huawei Sales Elite Challenge Malaysia 2026: 1st runner-up B2B, 2nd runner-up B2C',
-      'Huawei ICT Competition 2026-2027: national stage finalist, Network Track',
-      'SMART SUKSIS Malaysia: 2nd place, video/creative'];
-    if (low === 'certs') return CERTS;
+    if (low === 'awards') return AWARDS.map((a) => a.title + ': ' + a.result)
+      .concat([{ dim: 'Also: Huawei ICT Competition 2026-2027, national stage, Network Track.' }]);
+    if (low === 'certs') return CERTS.map((ct) => ct.date + '  ' + ct.name + (ct.note ? ' (' + ct.note + ')' : ''));
     if (low === 'journey' || low === 'traceroute') return JOURNEY.map((j) => (j.final ? ' *' : j.hop.padStart(2, ' ')) + '  ' + j.when.padEnd(14, ' ') + j.title);
     if (low === 'contact') return [
       'email     ' + EMAIL,
@@ -1265,33 +1843,36 @@
   }
   function run(raw) {
     const cmd = String(raw || '');
-    if (cmd.trim()) { history.push(cmd); hIdx = history.length; }
+    if (cmd.trim()) { cmdHist.push(cmd); hIdx = cmdHist.length; }
     if (cmd.trim().toLowerCase() === 'clear') { termBody.innerHTML = ''; return; }
+    if (mode) { mode.run(cmd); return; }       // the sim prints its own prompt and output
     print('$ ' + cmd, 'in');
+    blinkPkt();
     answer(cmd).forEach((x) => {
       if (typeof x === 'string') print(x);
       else if (x.err) print(x.err, 'err');
       else if (x.dim) print(x.dim, 'dim');
+      else if (x.node) printNode(x.node);
     });
   }
   print('Welcome. Type help to see what I can answer.', 'dim');
   $('#termForm').addEventListener('submit', (e) => { e.preventDefault(); run(cli.value); cli.value = ''; });
   cli.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowUp') {
-      if (!history.length) return;
-      e.preventDefault(); hIdx = Math.max(0, hIdx - 1); cli.value = history[hIdx];
+      if (!cmdHist.length) return;
+      e.preventDefault(); hIdx = Math.max(0, hIdx - 1); cli.value = cmdHist[hIdx];
     } else if (e.key === 'ArrowDown') {
-      if (!history.length) return;
-      e.preventDefault(); hIdx = Math.min(history.length, hIdx + 1); cli.value = history[hIdx] || '';
+      if (!cmdHist.length) return;
+      e.preventDefault(); hIdx = Math.min(cmdHist.length, hIdx + 1); cli.value = cmdHist[hIdx] || '';
     } else if (e.key === 'Tab' && cli.value.trim()) {
       const v = cli.value.toLowerCase();
-      const hit = COMMANDS.filter((c) => c.startsWith(v));
+      const hit = (mode ? mode.commands() : COMMANDS).filter((c) => c.startsWith(v));
       if (hit.length === 1) { e.preventDefault(); cli.value = hit[0] + (['ping', 'subnet', 'tools'].includes(hit[0]) ? ' ' : ''); }
       else if (hit.length > 1) { e.preventDefault(); print(hit.join('  '), 'dim'); }
     }
   });
   const quick = $('#termQuick');
-  ['help', 'whoami', 'nmap afif.local', 'traceroute career', 'subnet 10.0.0.0/22', 'resume', 'sudo hire afif'].forEach((c) =>
+  ['help', 'whoami', 'show running-config afif', 'fix my network', 'nmap afif.local', 'traceroute career', 'subnet 10.0.0.0/22', 'resume', 'sudo hire afif'].forEach((c) =>
     quick.appendChild(el('button', { type: 'button', onclick: () => { run(c); } }, esc(c))));
 
   /* ------------------------------------------------------------ traceroute */
@@ -1306,7 +1887,7 @@
     r.li.innerHTML =
       `<span class="tr-hop">${r.j.final ? '*' : r.j.hop}</span>` +
       `<span class="tr-when">${esc(r.j.when)}</span>` +
-      `<div class="tr-main"><div class="tr-title">${esc(r.j.title)}</div><div class="tr-body">${esc(r.j.body)}</div></div>`;
+      `<div class="tr-main"><div class="tr-title">${esc(r.j.title)}</div><div class="tr-body">${esc(r.j.body)}</div>${gallery(r.j.id, r.j.title, 'strip')}</div>`;
   }
   function wait(r) {
     r.li.classList.remove('reveal');
@@ -1338,4 +1919,149 @@
     }, { threshold: 0.35 });
     io.observe(traceList);
   }
+
+  /* ------------------------------------------------------------ section entrances
+     Headings (hop label, title, intro) come in as a staggered group; big blocks
+     (lab cards, project rows, console, cert list, traceroute) come in on their own.
+     They replay every time: once something is fully off-screen it resets
+     invisibly, and when it comes back it enters from the side you're scrolling
+     towards (from below going down, from above going up). Opacity and transform only. */
+  const HEAD = '.sec-head .hop, .sec-head h2, .sec-head .sec-intro, .sec-head .chips, .sec-head .sec-side, .contact-inner > *';
+  const SOLO = '.lab, .proj, .proj-group, .console-grid, .cert-list, .trace, .tools, .count-list, .now-list';
+  const rvTargets = [];
+  sections.forEach((s) => {
+    if (s.id === 'intro') return;
+    const g = s.querySelector('.sec-head') || s.querySelector('.contact-inner');
+    if (!g) return;
+    g.classList.add('rv-group');
+    g.querySelectorAll(HEAD).forEach((n, i) => { n.classList.add('rv'); n.style.setProperty('--i', i); });
+    rvTargets.push(g);
+  });
+  document.querySelectorAll(SOLO).forEach((n) => { n.classList.add('rv-solo'); rvTargets.push(n); });
+
+  const enter = (n) => {
+    if (n.classList.contains('seen')) return;
+    n.classList.remove('rv-reset');
+    void n.offsetWidth; // start from the hidden pose
+    n.classList.add('seen');
+    n.dispatchEvent(new CustomEvent('rv:enter'));
+  };
+  const reset = (n, fromAbove) => {
+    n.classList.add('rv-reset');          // snap, no exit animation
+    n.classList.remove('seen');
+    n.classList.toggle('rv-up', fromAbove); // it's above us, so it will come back down from above
+    n.dispatchEvent(new CustomEvent('rv:leave'));
+  };
+  // enters a little inside the bottom edge so it's seen arriving...
+  const inObs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) enter(e.target); }),
+    { rootMargin: '0px 0px -10% 0px' });
+  // ...but only resets once it's completely out of view, so nothing vanishes on screen
+  const outObs = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) reset(e.target, e.boundingClientRect.bottom <= (e.rootBounds ? e.rootBounds.top : 0));
+  }), { rootMargin: '0px' });
+  if (!reduced) rvTargets.forEach((n) => { inObs.observe(n); outObs.observe(n); });
+  else rvTargets.forEach((n) => n.classList.add('seen'));
+
+  // replay a section's heading entrance (used by the route curtain)
+  function replay(sec, run) {
+    const g = sec.querySelector && (sec.querySelector('.rv-group') || (sec.classList.contains('rv-group') ? sec : null));
+    if (!g || reduced) return;
+    reset(g, false);
+    if (run) requestAnimationFrame(() => enter(g)); else enter(g);
+  }
+
+  /* ------------------------------------------------------------ certifications */
+  $('#certList').innerHTML = CERTS.map((ct) =>
+    '<li>' +
+    (ct.badge ? `<img class="cert-badge" src="${esc(ct.badge)}" alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.remove()">` : '') +
+    `<span class="cert-name">${esc(ct.name)}${ct.note ? ` <em>(${esc(ct.note)})</em>` : ''}</span>` +
+    '<span class="cert-meta">' +
+    (ct.credly ? `<a class="cert-verify mono" href="${esc(ct.credly)}" target="_blank" rel="noopener">verify on Credly ↗</a>` : '') +
+    `<time class="mono" datetime="${esc(ct.iso)}">${esc(ct.date)}</time></span></li>`).join('');
+
+  /* ------------------------------------------------------------ counters
+     Every number comes from the data above. Counts up whenever the row comes into view. */
+  const COUNTS = [
+    [PROJECTS.length, 'projects'],
+    [CERTS.length, 'certifications'],
+    [AWARDS.length, 'awards'],
+    [sections.filter((s) => s.querySelector('.hop')).length, 'hops to contact']
+  ];
+  const countWrap = $('#counters');
+  countWrap.innerHTML = COUNTS.map(([n, label]) =>
+    `<div><dt class="mono">${esc(label)}</dt><dd><span class="cnt display" aria-hidden="true">${reduced ? n : 0}</span><span class="sr-only">${n}</span></dd></div>`).join('');
+  if (!reduced) {
+    // counts up each time the row comes into view, from zero again after it has left
+    const cnts = [...countWrap.querySelectorAll('.cnt')];
+    let runId = 0;
+    countWrap.addEventListener('rv:enter', () => {
+      const id = ++runId;
+      cnts.forEach((elc, i) => {
+        const n = COUNTS[i][0], t0 = performance.now() + 150 + i * 90, dur = 900;
+        const step = (now) => {
+          if (id !== runId) return;
+          const k = clamp01((now - t0) / dur);
+          elc.textContent = Math.round(n * (1 - Math.pow(1 - k, 3)));
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    });
+    countWrap.addEventListener('rv:leave', () => { runId++; cnts.forEach((elc) => { elc.textContent = '0'; }); });
+  }
+
+  /* ------------------------------------------------------------ lightbox
+     Click a photo: it opens full size. Previous/next buttons, arrow keys or a
+     swipe move through that entry's photos. Escape closes and focus returns. */
+  const lb = $('#lightbox');
+  const lbImg = $('#lbImg'), lbCap = $('#lbCap'), lbCount = $('#lbCount'), lbPrev = $('#lbPrev'), lbNext = $('#lbNext');
+  let lbFrom = null, lbSet = [], lbI = 0, lbTitle = '';
+  function lbShow(i) {
+    lbI = (i + lbSet.length) % lbSet.length;
+    const it = lbSet[lbI];
+    lbImg.classList.remove('in');
+    lbImg.onload = () => lbImg.classList.add('in');
+    lbImg.width = it.w; lbImg.height = it.h;
+    lbImg.src = it.src;
+    lbImg.alt = it.cap || `${lbTitle}, photo ${lbI + 1} of ${lbSet.length}`;
+    const cap = it.cap && it.cap.toLowerCase() !== lbTitle.toLowerCase() ? it.cap : '';
+    lbCap.replaceChildren(el('span', { class: 'lb-title' }, esc(lbTitle)));
+    if (cap) lbCap.appendChild(el('span', { class: 'lb-text' }, esc(cap)));
+    lbCount.textContent = lbSet.length > 1 ? `${lbI + 1} / ${lbSet.length}` : '';
+    lbPrev.hidden = lbNext.hidden = lbSet.length < 2;
+    if (lbSet.length > 1) new Image().src = lbSet[(lbI + 1) % lbSet.length].src; // preload the next one
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.shot[data-gal], .pv-open');
+    if (!b) return;
+    lbFrom = b;
+    lbSet = GAL[b.dataset.gal] || [];
+    lbTitle = b.dataset.title || '';
+    if (!lbSet.length) return;
+    lbShow(+b.dataset.i || 0);
+    if (typeof lb.showModal === 'function') lb.showModal(); else window.open(lbImg.src, '_blank', 'noopener');
+  });
+  lbPrev.addEventListener('click', () => lbShow(lbI - 1));
+  lbNext.addEventListener('click', () => lbShow(lbI + 1));
+  lb.addEventListener('keydown', (e) => {
+    if (lbSet.length < 2) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); lbShow(lbI - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); lbShow(lbI + 1); }
+  });
+  let swipeX = null;
+  lb.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') swipeX = e.clientX; });
+  lb.addEventListener('pointerup', (e) => {
+    if (swipeX != null && lbSet.length > 1 && Math.abs(e.clientX - swipeX) > 50) lbShow(lbI + (e.clientX < swipeX ? 1 : -1));
+    swipeX = null;
+  });
+  lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); }); // backdrop
+  lb.addEventListener('close', () => {
+    lbImg.removeAttribute('src');
+    // closing the viewer leaves the stack on the photo you were last looking at
+    const st = lbFrom && lbFrom.closest('.ld, .cs');
+    if (st && VIEWERS.has(st)) VIEWERS.get(st).jump(lbI);
+    if (lbFrom) lbFrom.focus();
+    lbFrom = null;
+  });
+
 })();

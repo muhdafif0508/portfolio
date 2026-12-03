@@ -1,8 +1,8 @@
 # afif.roslan · network portfolio
 
-Static site: `index.html`, `styles.css`, `main.js`. No build step and no dependencies (fonts come from Google Fonts).
+Static site: `index.html`, `styles.css`, `main.js`. No build step and no dependencies. Fonts are self-hosted in `fonts/`.
 
-Open `index.html` directly, or serve the folder:
+Open `index.html` directly, or serve the folder (needed for the 404 page and the photo silhouette):
 
 ```bash
 python3 -m http.server 8000
@@ -11,3 +11,82 @@ python3 -m http.server 8000
 To publish on GitHub Pages: Settings → Pages → deploy from branch, root folder.
 
 Design rationale and tokens live in [DESIGN.md](DESIGN.md).
+
+## Files to add
+
+### CV
+Put your CV at `files/Afif-Roslan-CV.pdf`. Both "Download CV" buttons and the console `resume` command already point there.
+
+### Photos (projects, competitions, achievements, labs)
+Every entry has its own folder in `photos/`. Drop pictures in, run one command, reload.
+
+1. Put photos (jpg, png or webp, straight off your phone is fine) in the entry's folder, e.g. `photos/huawei-sales-elite/`.
+2. Name them in the order you want, and describe them in the name. The name becomes the caption and the alt text:
+   `01-team-on-stage-after-b2b-result.jpg`, `02-holding-the-runner-up-certificate.jpg`
+   (Camera names like `IMG_2041.jpg` work too, they just get no caption.)
+3. Run `python tools/build-gallery.py` (needs Pillow: `pip install pillow`).
+   It makes a max 1600px `.webp` for the viewer plus a small copy for the page tiles in `images/gallery/`, and writes `images/gallery.js`.
+4. Reload the site.
+
+**Exact captions and cropping:** the first run puts a `captions.txt` in each folder, filled in from the file names. Edit it and run the script again:
+
+```
+01-award-ceremony.jpg = Award ceremony: 1st runner-up in B2B and 2nd runner-up in B2C | focus 50% 55%
+```
+
+Everything after `=` is the caption (capitals, dots and dashes are kept). The optional `| focus x% y%` chooses which part of a photo stays visible when a tile crops it: `50% 0%` is the top, `50% 100%` the bottom (or just write `focus top` / `focus bottom`). Use it for tall phone photos.
+
+**Linking lab photos to the topology (`| node`):** in a lab folder (`photos/lab-*/`) you can add `| node <id>` to tie a photo to a node of that lab's diagram. The node then gets a small lime dot, and its inspect panel (see below) gets a "view photo" button that slides the lab panel over to the photos and opens the first photo linked to it. While a photo shows, the panel header names its node (`photo 3/5 · PRTG`).
+
+```
+01-cisco-router-and-switch-rack-cabled-for-the-lab.jpg = Cisco router and switch rack, cabled for the lab | node r1
+02-distribution-switch-vlan-10-20-and-99-monitoring.jpg = Distribution switch: VLAN 10, 20 and 99 (monitoring) | focus 50% 45% | node sw
+```
+
+- Node ids are the `id` values in that lab's `diagram.nodes` in `main.js` (for lab-prtg: `prtg`, `r1`, `wan`, `py`, `sw`, `lan`).
+- `| focus` and `| node` can come in any order. Several photos can link to the same node; clicking the node opens the first one.
+- Photos without `| node` still appear in the lab's photos, they just aren't reachable from a node.
+- The script warns if a node id isn't in that lab's diagram, and ignores `| node` outside lab folders.
+- A lab with no photos shows only its diagram. Add photos and rerun the script, and the `topology | photos` toggle appears by itself.
+
+To remove or reorder photos, change the files in `photos/` and run the script again.
+
+| Folder | Shows on |
+|---|---|
+| `photos/fyp/` | Final year project |
+| `photos/opnet/`, `photos/myfklab/`, `photos/churn/`, `photos/mental-health/` | Networking and coursework projects |
+| `photos/ctf-search/`, `photos/kali-lab/`, `photos/gridmind/`, `photos/forex-bot/` | Personal projects |
+| `photos/huawei-ict/`, `photos/huawei-sales-elite/`, `photos/hacknyx/` | Competitions |
+| `photos/lab-prtg/`, `photos/lab-winserver/`, `photos/lab-squid-vpn/` | Network labs, on a photo layer behind the topology diagram (screenshots work best; see `| node` above) |
+| `photos/matriculation/`, `photos/umpsa/`, `photos/suksis/`, `photos/natura-scientia/`, `photos/internship/` | Journey hops, as small thumbnails |
+
+How they show: labs put photos on a layer behind the topology diagram (see `| node` below). Projects become a case study: a numbered list of captions next to a framed photo; click a caption or use the arrow keys to switch, click the photo for the full-size viewer (previous/next, arrow keys, swipe). Journey hops show small thumbnails.
+
+Good picks for a recruiter: you at the venue or on stage, the certificate or result screen, a screenshot of the working system, a lab topology on screen. Landscape photos crop best.
+
+The `photos/` folder holds your originals and is git-ignored; only the resized copies in `images/gallery/` get published.
+
+### Lab device output (inspect panel)
+Every device in a lab diagram is clickable and opens a small `show role` readout built from that lab's data in `main.js` (`host`, `dev`, `role` on each diagram node). A node without a `role` only shows the device and the lab, so nothing is guessed.
+
+To show real command output or config text under a device:
+
+1. Copy the text from your own lab report (never retype it from a screenshot). Remove keys, passwords and certificates.
+2. Save it as `labs/<lab-id>/<node-id>.txt`, e.g. `labs/lab-squid-vpn/sq.txt`.
+3. List the node in `LAB_OUTPUT` near the top of `main.js`: `const LAB_OUTPUT = { 'lab-squid-vpn': ['sq'] };`
+
+Only listed nodes are fetched, so unlisted ones never cause a 404. The text types in quickly (instantly with reduced motion) and has a copy button.
+
+## Console extras
+- `show running-config afif`, `show ip interface brief`, `show version`: your profile as Cisco-style output, built from the data in `main.js` (plus `PROFILE` for the CGPA and links). The running config has a download link.
+- `fix my network`: loads `js/fixnet.js` (only when typed) and starts a simulated troubleshooting challenge with three faults. The solved count is kept in the visitor's localStorage under `fixnet-solved`.
+
+### Certification badges and Credly links
+In `main.js`, each entry in `CERTS` has two empty fields:
+
+```js
+{ name: 'Cisco CyberOps Associate', date: 'Oct 2026', iso: '2026-10', credly: '', badge: '' },
+```
+
+- `credly`: paste the Credly badge URL and a "verify on Credly" link appears.
+- `badge`: a small square image, e.g. `images/certs/cyberops.webp`, shown next to the name.

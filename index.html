@@ -61,10 +61,12 @@
 <a href="#labs" class="skip">Skip to content</a>
 
 <header class="site-header" id="siteHeader">
-  <div class="route-bar" id="routeBar" aria-hidden="true"><span class="route-pkt"></span><span class="route-label mono"></span></div>
   <div class="wrap header-inner">
+    <span class="scroll-track" aria-hidden="true"></span>
+    <span class="scroll-prog" id="scrollProg" aria-hidden="true"></span>
     <a href="#top" class="brand"><span class="brand-dot" aria-hidden="true"></span>afif.roslan</a>
-    <nav aria-label="Main" class="nav">
+    <nav aria-label="Main" class="nav" id="mainNav">
+      <span class="nav-pkt" id="navPkt" aria-hidden="true"></span>
       <div class="nav-links" id="navLinks">
         <a href="#labs">Labs</a>
         <a href="#work">Projects</a>
@@ -77,36 +79,13 @@
       <button type="button" class="skip-intro mono" id="skipIntro">skip intro <span aria-hidden="true">→</span></button>
       <a href="#contact" class="nav-cta">Contact</a>
       <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch to light theme">Light</button>
-      <!-- music player: tracks are listed in SONGS in main.js -->
-      <div class="music" id="music">
-        <button type="button" class="music-btn" id="musicBtn" aria-expanded="false" aria-controls="musicPanel" aria-label="Music player" title="Play music">
-          <!-- note icon when idle/paused, dancing bars while playing -->
-          <svg class="music-note" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
-          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        </button>
-        <div class="music-panel" id="musicPanel" role="region" aria-label="Music player" hidden>
-          <div class="mp-head mono"><span>stream · afif.fm</span><span class="mp-state" id="mpState">idle</span></div>
-          <p class="mp-title" id="mpTitle">Pick a track</p>
-          <p class="mp-artist mono" id="mpArtist">&nbsp;</p>
-          <div class="mp-seek">
-            <span class="mono" id="mpCur">0:00</span>
-            <input type="range" id="mpSeek" min="0" max="1000" value="0" step="1" aria-label="Seek">
-            <span class="mono" id="mpDur">0:00</span>
-          </div>
-          <div class="mp-ctrl">
-            <button type="button" id="mpPrev" aria-label="Previous track"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
-            <button type="button" id="mpPlay" class="mp-play" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15L20 12z"/></svg><svg class="i-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button>
-            <button type="button" id="mpNext" aria-label="Next track"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
-          </div>
-          <ol class="mp-list" id="mpList"></ol>
-        </div>
-      </div>
       <button type="button" class="menu-btn mono" id="menuBtn" aria-expanded="false" aria-controls="navLinks"><span class="menu-ico" aria-hidden="true"></span>Menu</button>
     </nav>
   </div>
 </header>
 
 <nav class="hop-rail" aria-label="Section progress" id="hopRail">
+  <span class="rail-pkt" id="railPkt" aria-hidden="true"></span>
   <ol>
     <li><a href="#intro" data-hop="intro"><span class="hr-n">00</span><span class="hr-l">intro</span></a></li>
     <li><a href="#labs" data-hop="labs"><span class="hr-n">01</span><span class="hr-l">labs</span></a></li>
@@ -127,7 +106,7 @@
     <!-- transparent cutout: afif.webp (44 KB), afif.png fallback. If both fail, initials show. -->
     <picture>
       <source srcset="images/afif.webp" type="image/webp">
-      <img src="images/afif.png" alt="Portrait of Muhammad Afif bin Md Roslan" width="962" height="1280" fetchpriority="high" decoding="async"
+      <img src="images/afif.png" alt="Portrait of Muhammad Afif bin Md Roslan" width="962" height="1280" fetchpriority="high" loading="eager"
          onerror="this.closest('figure').classList.add('noimg')">
     </picture>
     <span class="intro-initials" aria-hidden="true">AR</span>
@@ -188,6 +167,11 @@
   </div>
 </section>
 
+<!-- COUNTERS: values are computed from the data in main.js -->
+<section class="wrap counters" aria-label="By the numbers">
+  <dl class="count-list" id="counters"></dl>
+</section>
+
 <!-- NOW: edit this block whenever things change -->
 <section class="wrap now" aria-labelledby="nowTitle">
   <div class="now-head mono">
@@ -200,6 +184,9 @@
     <div><dt class="mono">looking for</dt><dd>A network internship from Feb 2027, Selangor or Penang.</dd></div>
   </dl>
 </section>
+
+<!-- giant decorative words: slide sideways with scroll (see DESIGN.md) -->
+<div class="kinetic" data-dir="-1" aria-hidden="true"><div class="kinetic-track"><span>PING</span><i></i><span>PING</span><i></i><span>PING</span><i></i><span>PING</span><i></i></div></div>
 
 <!-- LABS -->
 <section id="labs" class="section wrap" data-section>
@@ -243,6 +230,11 @@
   <ul class="tools" id="toolsList"></ul>
 </section>
 
+<!-- FLIP ZONE: "link down" moment, then console to journey run in the opposite theme -->
+<div class="flip-zone" id="flipZone">
+<div class="flip-sheet" id="flipSheet" aria-hidden="true"></div>
+<div class="flap-log wrap mono" id="flapLog" aria-hidden="true"><span class="flap-down">%LINK-3-UPDOWN: Interface Gi0/1, changed state to down</span><span class="flap-up">%LINK-3-UPDOWN: Interface Gi0/1, changed state to up</span></div>
+
 <!-- CONSOLE -->
 <section id="console" class="section wrap" data-section>
   <div class="sec-head">
@@ -258,7 +250,7 @@
       <div class="term-head mono"><span>afif@portfolio:~</span><span>↑ history · tab completes</span></div>
       <div class="term-body mono" id="termBody" aria-live="polite"></div>
       <form class="term-input mono" id="termForm" autocomplete="off">
-        <label for="cli" class="prompt">$</label>
+        <label for="cli" class="prompt" id="cliPrompt">$</label>
         <input id="cli" spellcheck="false" placeholder="try: whoami" aria-label="Console command, press Enter to run">
       </form>
       <div class="term-quick" id="termQuick"></div>
@@ -271,6 +263,8 @@
       <div class="bits" id="subBits" aria-hidden="true"></div>
       <div id="subnetOut" aria-live="polite"></div>
     </div>
+    <!-- "fix my network" challenge: js/fixnet.js draws into this when started, in the subnet column -->
+    <div class="fx" id="fixnet" hidden></div>
   </div>
 </section>
 
@@ -283,14 +277,11 @@
     </div>
     <p class="sec-intro">Networking Academy badges and cloud courses, newest first.</p>
   </div>
-  <!-- paste each Credly / credential URL into href="" and its "verify" link appears -->
-  <ul class="cert-list">
-    <li><span>AWS Cloud Practitioner Essentials <em>(course)</em></span><span class="cert-meta"><a class="cert-verify mono" href="" target="_blank" rel="noopener">verify ↗</a><time class="mono">Nov 2026</time></span></li>
-    <li><span>Cisco CyberOps Associate</span><span class="cert-meta"><a class="cert-verify mono" href="" target="_blank" rel="noopener">verify ↗</a><time class="mono">Oct 2026</time></span></li>
-    <li><span>Google Cloud Engineering badge</span><span class="cert-meta"><a class="cert-verify mono" href="" target="_blank" rel="noopener">verify ↗</a><time class="mono">Oct 2026</time></span></li>
-    <li><span>Cisco Ethical Hacker</span><span class="cert-meta"><a class="cert-verify mono" href="" target="_blank" rel="noopener">verify ↗</a><time class="mono">Jul 2026</time></span></li>
-  </ul>
+  <!-- rendered from CERTS in main.js (add a credly URL or badge image there) -->
+  <ul class="cert-list" id="certList"></ul>
 </section>
+
+<div class="kinetic" data-dir="1" aria-hidden="true"><div class="kinetic-track"><span>TRACE</span><i></i><span>TRACE</span><i></i><span>TRACE</span><i></i><span>TRACE</span><i></i></div></div>
 
 <!-- JOURNEY -->
 <section id="journey" class="section wrap" data-section>
@@ -307,15 +298,44 @@
   <p class="trace-cmd mono" aria-hidden="true">$ traceroute -m 8 internship.feb2027</p>
   <ol class="trace" id="traceList"></ol>
 </section>
+<div class="kinetic kinetic-last" data-dir="-1" aria-hidden="true"><div class="kinetic-track"><span>CONNECT</span><i></i><span>CONNECT</span><i></i><span>CONNECT</span><i></i><span>CONNECT</span><i></i></div></div>
+</div>
 </main>
 
 <!-- CONTACT -->
 <section id="contact" class="contact" data-section>
+  <!-- backdrop: graph paper; the cable runs live on the session card so they always meet it -->
+  <svg class="ct-bg" aria-hidden="true" focusable="false" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <defs><pattern id="ctGrid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="currentColor" stroke-width="1"/></pattern></defs>
+    <rect class="ct-grid" width="1440" height="900" fill="url(#ctGrid)"/>
+  </svg>
   <div class="wrap contact-inner">
     <p class="hop mono">hop 07 · destination reached</p>
     <h2 class="display contact-title">Hiring a network intern for Feb&nbsp;2027?</h2>
     <p class="contact-sub">Selangor first, Penang works too. My CV is one click away.</p>
-    <a class="contact-mail display" href="#contact" data-mail><span class="mail-text">muhammadafif.roslan [at] gmail [dot] com</span> <span class="arrow" aria-hidden="true">↗</span></a>
+    <div class="contact-mailrow">
+      <a class="contact-mail display" href="#contact" data-mail><span class="mail-text">muhammadafif.roslan [at] gmail [dot] com</span> <span class="arrow" aria-hidden="true">↗</span></a>
+      <button type="button" class="ct-copy mono" id="ctCopy" hidden>copy</button>
+    </div>
+    <aside class="ct-card mono" aria-label="Availability">
+      <svg class="ct-wires" aria-hidden="true" focusable="false" viewBox="0 0 800 220" width="800" height="220">
+        <g class="ct-runs" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M40 220V150H140V40H800"/><path d="M88 220V180H190V88H800"/></g>
+        <g class="ct-nodes" fill="currentColor"><rect x="34" y="214" width="12" height="6"/><rect x="82" y="214" width="12" height="6"/><rect x="134" y="34" width="12" height="12"/><rect x="184" y="82" width="12" height="12"/><rect x="34" y="144" width="12" height="12"/></g>
+        <g class="ct-labels" fill="currentColor" font-family="ui-monospace, monospace" font-size="13"><text x="168" y="30">gi0/1 · uplink</text><text x="216" y="78">gi0/2 · backup</text><text x="56" y="140">10.7.0.0/24</text></g>
+      </svg>
+      <p class="ct-bar"><span class="ct-dot" aria-hidden="true"></span>session · afif.roslan:25 <span class="ct-state" id="ctState">half-open</span></p>
+      <ol class="ct-hs">
+        <li><b>SYN</b><span>you → afif</span><em>7 hops, 0% loss</em></li>
+        <li><b>SYN-ACK</b><span>afif → you</span><em>open to a network internship</em></li>
+        <li class="ct-ack" id="ctAck"><b>ACK</b><span>you → afif</span><em id="ctAckText" aria-live="polite">waiting on you<i class="ct-caret" aria-hidden="true"></i></em></li>
+      </ol>
+      <dl class="ct-facts">
+        <div><dt>start</dt><dd>Feb 2027<span id="ctDays"></span></dd></div>
+        <div><dt>based in</dt><dd>Selangor · Penang works too</dd></div>
+        <div><dt>local time</dt><dd id="ctTime">UTC+8 (Malaysia)</dd></div>
+        <div><dt>CV</dt><dd>PDF · Download CV button</dd></div>
+      </dl>
+    </aside>
     <div class="contact-links">
       <a href="files/Afif-Roslan-CV.pdf" class="btn btn-dark" download>Download CV (PDF)</a>
       <a href="https://www.linkedin.com/in/afif-roslan-8891bb380" class="btn btn-dark-ghost">LinkedIn</a>
@@ -329,6 +349,20 @@
   <span class="net-status" id="netStatus" aria-label="Site status"><i aria-hidden="true"></i>hop count: 7 · 0% packet loss</span>
 </footer>
 
+<div class="flap-flash" id="flapFlash" aria-hidden="true"></div>
+<!-- route curtain: covers the page while a nav jump happens behind it -->
+<div class="curtain" id="curtain" aria-hidden="true"><div class="curtain-in wrap"><p class="cu-cmd mono" id="cuCmd"></p><p class="cu-name display" id="cuName"></p><p class="cu-hops mono" id="cuHops"></p></div></div>
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <form method="dialog" class="lb-bar mono"><span id="lbCap" class="lb-cap"></span><span id="lbCount" class="lb-count"></span><button type="submit" class="lb-close" aria-label="Close photo">close <span aria-hidden="true">esc</span></button></form>
+  <div class="lb-stage">
+    <img id="lbImg" alt="">
+    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo"><span aria-hidden="true">←</span></button>
+    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next photo"><span aria-hidden="true">→</span></button>
+  </div>
+</dialog>
+
+<!-- photo list, written by tools/build-gallery.py -->
+<script src="images/gallery.js?v=9854ce74"></script>
 <script src="main.js"></script>
 </body>
 </html>
