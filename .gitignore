@@ -3,3 +3,16 @@ photos/
 
 # python bytecode from tools/
 __pycache__/
+
+# backups, archives, local tooling and test output
+*.bak*
+*.zip
+.claude/
+CLAUDE.md
+scratchpad/
+shots/
+
+# OS and editor files
+Thumbs.db
+.DS_Store
+.vscode/

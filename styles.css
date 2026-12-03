@@ -1,6 +1,6 @@
 /* ============================================================
    Afif Roslan · network portfolio
-   Tokens first. See DESIGN.md for the reasoning.
+   Tokens first. See docs/DESIGN.md for the reasoning.
    ============================================================ */
 
 :root {
@@ -150,7 +150,7 @@ button, input { font: inherit; color: inherit; }
 .btn-link:hover { color: var(--fg); text-decoration-color: currentColor; transform: none; }
 
 /* ---------- header ---------- */
-/* Glass header: the one deliberate exception to "no glass" (see DESIGN.md).
+/* Glass header: the one deliberate exception to "no glass" (see docs/DESIGN.md).
    Landing: a full-width glass bar. Once you scroll, the bar shrinks and fades
    while a floating glass pill grows in (opacity + transform crossfade).
    The glass is mostly see-through: instead of a heavy tint, the backdrop is
