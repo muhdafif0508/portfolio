@@ -279,6 +279,7 @@
 
   /* credly: badge URL (adds a "verify" link). badge: small image, e.g. images/certs/ccna.webp. Both optional. */
   const CERTS = [
+    { name: 'Oracle Cloud Infrastructure Certified Architect Associate', date: 'Dec 2026', iso: '2026-12', credly: '', badge: '' },
     { name: 'AWS Cloud Practitioner Essentials', note: 'course', date: 'Nov 2026', iso: '2026-11', credly: '', badge: '' },
     { name: 'Cisco CyberOps Associate', date: 'Oct 2026', iso: '2026-10', credly: '', badge: '' },
     { name: 'Google Cloud Engineering badge', date: 'Oct 2026', iso: '2026-10', credly: '', badge: '' },
